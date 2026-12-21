@@ -17,7 +17,7 @@ sys.path.insert(0, str(WORK / "eval"))
 from common import EvaluationError, digest, load_config
 from genus.analyze import run_analysis
 from innovus import stages
-from netlist.structure import check_structure, library_cells, library_symbols
+from netlist.structure import Parser, check_structure, library_cells, library_symbols
 from pdk_config import load_pdk
 from physical.def_file import Def, routing_layers
 from physical.metrics import read_metrics
@@ -55,21 +55,51 @@ def floorplan(task, width, height):
     return (out / "place/input.def").is_file()
 
 
+class FlatNetlist(Parser):
+    """Collect named pin connections while parsing the submitted cell netlist."""
+
+    def __init__(self, source):
+        super().__init__(source)
+        if "assign" in self.items:
+            raise ValueError("Use direct pin connections instead of aliases in the flat netlist")
+        self.instances = {}
+        self.nets = defaultdict(set)
+
+    def instance(self):
+        master = self.identifier()
+        names = []
+        while True:
+            name = self.identifier()
+            names.append(name)
+            self.instances[name] = master
+            self.take("(")
+            while self.peek() != ")":
+                self.take(".")
+                pin = self.identifier()
+                self.take("(")
+                if self.peek() != ")":
+                    start = self.i
+                    self.connection()
+                    net = "".join(self.items[start:self.i])
+                    self.nets[net].add((name, pin))
+                self.take(")")
+                if self.peek() != ")":
+                    self.take(",")
+            self.take(")")
+            if self.peek() != ",":
+                break
+            self.take(",")
+        self.take(";")
+        return master, names
+
+
 def check_correspondence(layout, ports_file, source):
     """Compare signal endpoints before import can discard invalid geometry."""
-    instances, nets = {}, defaultdict(set)
-    text = re.sub(r"//[^\n]*|/\*.*?\*/", "", source, flags=re.S)
-    if re.search(r"\bassign\b", text):
-        raise ValueError("Use direct pin connections rather than aliases in the flat netlist")
-    for master, name, body in re.findall(
-        r"(\w+_ASAP7_75t_(?:R|L|SL))\s+([\w$]+)\s*\((.*?)\)\s*;", text, re.S
-    ):
-        instances[name] = master
-        for pin, wire in re.findall(r"\.(\w+)\s*\(([^()]*)\)", body):
-            if wire.strip():
-                nets[re.sub(r"\s+", "", wire)].add((name, pin))
+    parsed = FlatNetlist(source)
+    parsed.parse()
+    nets = parsed.nets
     placed = {k: v for k, v in layout.cells.items() if not v.startswith("FILLER")}
-    if not placed or placed != instances:
+    if not placed or placed != parsed.instances:
         raise ValueError("Instance names or masters differ between cells.v and top.def")
 
     ports = {}
@@ -92,7 +122,7 @@ def check_correspondence(layout, ports_file, source):
     if layout.endpoints() != nets:
         raise ValueError("Signal endpoints differ between cells.v and top.def")
     for name, record in layout.section("NETS").items():
-        if len(nets[name]) > 1 and not {"ROUTED", "FIXED"}.intersection(record):
+        if len(nets[name]) > 1 and not {"ROUTED", "FIXED", "COVER"}.intersection(record):
             raise ValueError(f"Unrouted net: {name}")
 
 

@@ -69,12 +69,14 @@ class Bundle(unittest.TestCase):
         finally:
             sys.path.pop(0)
         ports = SimpleNamespace(read_text=lambda: "module inv(input wire a,\noutput wire y);")
-        netlist = "INVx1_ASAP7_75t_R u1 (.A(a), .Y(y));"
-        nets = {"a": {("PIN", "a"), ("u1", "A")}, "y": {("PIN", "y"), ("u1", "Y")}}
+        netlist = ("module inv(input wire a, output wire y); wire n; "
+                   "INVx1_ASAP7_75t_R/*pair*/u1 (.A(a), .Y(n)), u2 (.A(n), .Y(y)); endmodule")
+        nets = {"a": {("PIN", "a"), ("u1", "A")}, "n": {("u1", "Y"), ("u2", "A")},
+                "y": {("PIN", "y"), ("u2", "Y")}}
         sections = {"PINS": {"a": ["NET", "a", "DIRECTION", "INPUT"],
                              "y": ["NET", "y", "DIRECTION", "OUTPUT"]},
-                    "NETS": {"a": ["ROUTED"], "y": ["ROUTED"]}}
-        layout = SimpleNamespace(cells={"u1": "INVx1_ASAP7_75t_R"}, section=sections.get,
+                    "NETS": {"a": ["ROUTED"], "n": ["COVER"], "y": ["ROUTED"]}}
+        layout = SimpleNamespace(cells=dict.fromkeys(("u1", "u2"), "INVx1_ASAP7_75t_R"), section=sections.get,
                                  endpoints=lambda: nets)
         check_correspondence(layout, ports, netlist)
         nets["a"] = {("PIN", "a"), ("u1", "Y")}

@@ -4,7 +4,7 @@
 
 [Paper (PDF)](https://metaeda-bench.com/files/metaeda-bench.pdf) · [Leaderboard](https://metaeda-bench.com/#compare) · [Layout explorer](https://metaeda-bench.com/#layouts) · [Download the benchmark suite](https://github.com/hahnyuan/MetaEDA-Bench/releases/download/v1.0.0/metaeda-suite.tar.gz)
 
-GPT and DeepSeek both failed to route a fixed RV32IM processor design. Yet both delivered layouts that passed the benchmark when they started from the same specification. A router must connect the pins it gets. An agent that also chooses and places the logic gates can change which connections it needs and how far they reach.
+GPT and DeepSeek both failed to route a fixed RV32IM processor, yet both delivered accepted layouts when starting from its specification. A router must connect the pins it gets. An agent that also chooses and places the gates can change which connections it needs and how far they reach. The comparison also changes the time and timing budgets: four hours under tighter constraints for routing, versus twelve hours at base timing for the full design.
 
 [![A four-lane shuffle illustrates six independent design tasks and one end-to-end task: building tools that turn a circuit specification into a physical layout.](data/overview.png)](data/overview.png)
 
@@ -64,8 +64,14 @@ Use Docker on Linux with an x86-64 image that accepts `python3` commands under y
 From the repository root, replace `your-licensed-eda-image` with your image name. Run the check for the workspace you created. For RV32IM, `rtl` checks the hardware description, `cells` checks the gate netlist and `physical` checks all three files together.
 
 ```bash
+# I²C
 export METAEDA_IMAGE=your-licensed-eda-image
 (cd runs/i2c && ./check.sh)
+```
+
+```bash
+# RV32IM
+export METAEDA_IMAGE=your-licensed-eda-image
 (cd runs/cpu && python3 check.py rtl)
 (cd runs/cpu && python3 check.py cells)
 (cd runs/cpu && python3 check.py physical)
