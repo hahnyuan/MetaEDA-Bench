@@ -1,0 +1,1 @@
+{"design":"rvx-uart","hold_extra_ps":5.0,"level":2,"original_sdc":"732cb5b16fa3d641917d892c7c307f9b252515787e9efe2279fdca19fff4f8a9","period":1.0,"setup_extra_ps":200.0,"stage":"placement","task":"rvx-uart","testbench":"158f69729a775a043c565f0ecad3ef6edb67c93438e494365d9d08d0cabb282d"}

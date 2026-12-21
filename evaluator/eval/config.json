@@ -1,0 +1,9 @@
+{
+  "schema_version": 2,
+  "tool_prefix": "/tmp/datapath-bench-tools",
+  "timeouts_sec": {
+    "sim": 600,
+    "syn": 1800
+  },
+  "pdk_assets": "env/asap7.json"
+}

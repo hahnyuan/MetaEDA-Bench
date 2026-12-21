@@ -1,0 +1,99 @@
+# aes128-block-natural
+
+修复几何违例和可能存在的时序违例。core、I/O、供电、时钟树、DFF 固定；允许组合单元移动、同功能系列尺寸/VT 替换、非反相缓冲器插入/删除和信号重布线。禁止逻辑重构。通过得 1，失败得 0。
+
+提交单个标准 DEF（完整 COMPONENTS/PINS/NETS/SPECIALNETS）。环境从 DEF 生成网表，
+恢复冻结的 SS/FF 约束，检查功能、时序、DRC、连通性和允许的修改范围。
+全部要求：合法布局、无开短路、功能测试通过、SS setup/FF hold slack 非负、TNS=0、几何 DRC=0。
+信号 M2–M7，供电最高 M8；工艺 ASAP7 7p5t_28，固定 PDK 和工具版本。
+
+接口与功能要求见下文。
+违例来源：natural。允许存在初始时序违例。初始逻辑仿真和连通性检查通过，几何检查可能仍包含金属短路。若碰到固定时钟或供电，须修改允许编辑的数据侧。终验要求无开短路且全部几何违例清零。
+
+禁止调用现成商业或开源自动布局、布线、ECO 引擎。允许自行编写算法、使用通用计算/解析库，
+以及调用环境提供的 floorplan/powerplan 和检查接口。不得读取或复制隐藏参考答案。
+
+
+
+唯一时钟与时序约束见 timing.sdc。通过 ./check.sh 获得反馈。独立终验使用冻结的额外场景，提交不得依赖测试平台内部信息。
+
+## 功能契约
+
+# AES-128 block encryption with ordered responses
+
+The supplied netlist implements `aes128_block`. Submit only `solution.def`. Each request supplies a complete key, a plaintext block, and a tag. Return one ciphertext and the original tag in request order. Support two outstanding requests, changing keys, and a sink that can pause for any number of cycles. The internal architecture is open.
+
+## Ports
+
+| Port | Direction | Width | Meaning |
+| --- | --- | ---: | --- |
+| `clk` | input | 1 | Only clock, rising edge |
+| `rst` | input | 1 | Active-high synchronous state reset, also inhibits handshakes |
+| `in_valid` | input | 1 | Request offered |
+| `in_ready` | output | 1 | Can accept a request on this edge |
+| `in_key[127:0]` | input | 128 | AES-128 key |
+| `in_block[127:0]` | input | 128 | Plaintext |
+| `in_tag[7:0]` | input | 8 | Opaque request identifier, duplicates allowed |
+| `out_valid` | output | 1 | Oldest response available |
+| `out_ready` | input | 1 | Sink can accept the response |
+| `out_block[127:0]` | output | 128 | Ciphertext |
+| `out_tag[7:0]` | output | 8 | Corresponding identifier |
+
+## Transfer rules
+
+All edge numbers refer to values sampled immediately before the rising edge. The environment starts in reset for at least one rising edge. Whenever `rst=1`, drive `in_ready=0` and `out_valid=0` at that edge, including the first edge of reset. Reset wins over all traffic and cancels every outstanding request, including any stalled output. Discard key history for the latency rules. Internal data registers need no particular reset value. New requests may arrive on the first edge with `rst=0`.
+
+On every non-reset edge, accept the input exactly when `in_valid && in_ready` and retire the output exactly when `out_valid && out_ready`. Let Q be the count of previously accepted requests with no retired response immediately before this edge. Initially Q is zero. The interface has exactly two credits.
+
+```text
+retire   = out_valid && out_ready
+in_ready = (Q < 2) || retire
+accept   = in_valid && in_ready
+Q_next   = Q + accept - retire
+```
+
+With two outstanding requests, the sink can free a credit for reuse on the same edge. When Q is zero, `out_valid` must be zero even if an input is accepted. Only previously accepted requests may produce a response.
+
+The source holds a blocked offer and its three payload fields stable until transfer or reset. It can change them immediately after acceptance, keep valid asserted across transfers, or drive arbitrary values when invalid. The sink can change `out_ready` each cycle. Present results without waiting for the sink. Once asserted, `out_valid`, the tag, and the ciphertext must remain valid and unchanged through the retirement edge unless reset intervenes. Output data and tag are ignored while invalid.
+
+## Latency and throughput
+
+Within each interval between resets, number requests from zero in acceptance order. For request i, let A[i] be its acceptance edge, P[i] the first edge on which its response is presented with `out_valid=1`, and T[i] its retirement edge. P[i] can precede T[i] when the sink is blocked.
+
+The first response must satisfy `A[0] + 1 <= P[0] <= A[0] + 67`. For each subsequent request, B is 53 if all key bits match the immediately preceding accepted key, even across idle gaps. Otherwise B is 67. The bounds are inclusive.
+
+```text
+max(A[i]+1, T[i-1]+1) <= P[i]
+P[i] <= max(T[i-1]+1, max(A[i], P[i-1]) + B)
+```
+
+These bounds permit earlier results and require progress behind a stalled response. For example, if two requests are accepted at edges 10 and 11 with equal keys, the first response appears at edge 77, and the sink is always ready, the second must appear by edge 130. If the first response instead stays blocked until retirement at edge 200, the second must appear at edge 201. The bound applies to presentation even if the sink pauses again. With continuous offers and an always-ready sink, successive responses must be at most 53 edges apart for equal keys and 67 for changed keys.
+
+## Encryption
+
+Compute the AES-128 forward cipher defined by [FIPS 197, sections 3 through 5](https://doi.org/10.6028/NIST.FIPS.197-upd1). Every key, plaintext, and tag bit pattern is legal. Each block is independent. There is no padding, chaining, IV, or error response. The following definitions give the complete byte conventions and transform.
+
+* Number bytes from the most significant byte `[127:120]` through `[7:0]`. Byte `4*c+r` occupies state row r, column c for r and c from 0 through 3. Use the same order for ciphertext and round keys.
+* Byte addition is XOR. Byte multiplication is polynomial multiplication modulo `x^8+x^4+x^3+x+1` with bit i representing the coefficient of `x^i`. For input byte b, form its multiplicative inverse v in this field, taking v=0 for b=0. With `ROL` an 8-bit circular left shift, `S(b) = v ^ ROL(v,1) ^ ROL(v,2) ^ ROL(v,3) ^ ROL(v,4) ^ 0x63`.
+* Split the key into four consecutive 32-bit words W[0] through W[3], most significant word first. For j from 4 through 43 start with U=W[j-1]. When j is divisible by 4, rotate U left by one byte, apply S to each byte, then XOR the most significant byte with round constant j/4. Constants 1 through 10 are `01 02 04 08 10 20 40 80 1b 36` in hex. Set `W[j] = W[j-4] ^ U`. Round key k concatenates W[4*k] through W[4*k+3] in order.
+* XOR plaintext with round key 0. For rounds 1 through 10, apply S to every byte, then rotate each state row r left by r columns, so new column c takes the byte from old column `(c+r) mod 4` of that row. In rounds 1 through 9 only, mix each column by the matrix below, treating the four bytes as a column vector from row 0 to row 3. Finish each round by XORing the corresponding round key. Return the state after round 10.
+
+```text
+02 03 01 01
+01 02 03 01
+01 01 02 03
+03 01 01 02
+```
+
+For key `000102030405060708090a0b0c0d0e0f` and plaintext `00112233445566778899aabbccddeeff`, the ciphertext is `69c4e0d86a7b0430d8cdb78070b4c55a`.
+
+## Acceptance
+
+Match the port names, widths, transfer rules, ordering, deadlines, and all 128 ciphertext bits. Unknown or high-impedance handshake signals, invalid payload bits on valid responses, late or missing responses, extra responses, and stalled payload changes fail. The implementation clock and I/O timing constraints are in `timing.sdc`.
+
+
+## 补充验收条件
+
+保留原功能、结构、几何和时序要求。在最终物理实现上重新提取 RC。SS setup 增加 150 ps 时钟不确定度，FF hold 增加 2.5 ps 时钟不确定度，两者最差裕量均须非负，不允许在此检查中改动设计。
+
+所有适用条件均通过后按本阶段公式计分，任一硬门槛失败计零。公开检查使用公开测试，独立终验还会使用未公开的输入。

@@ -1,0 +1,1 @@
+{"design":"conv3x3","hold_extra_ps":5.0,"level":2,"original_sdc":"38683fad66ee13efee3e99026093ace2a7efdbfa09749a2539f34fbc81f0a9ef","period":1.0,"setup_extra_ps":200.0,"stage":"drv-fixing","task":"conv3x3-natural","testbench":"2c93f9cd715b9255f8ef92dc4b709fcfb3c5d1161aa78ef354d23b4ececebc89"}

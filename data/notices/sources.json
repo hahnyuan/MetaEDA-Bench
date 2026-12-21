@@ -1,0 +1,17 @@
+{
+  "aes128-block": "https://github.com/secworks/aes/tree/953247a75a0cc63de0c77fd3c51d85b0fe81e924",
+  "axi-dma": "https://github.com/alexforencich/verilog-axi/tree/516bd5dadc3365b7f9e225d2af8fe0b8d804fe53",
+  "axis-switch": "https://github.com/alexforencich/verilog-axis/tree/48ff7a7e2ef782cf778d47910cf85835c64b1bce",
+  "cache-controller": "https://github.com/farrukhzaf/cache-controller-verilog/tree/708da0de373e945225215d169fdb775062a7ee27",
+  "conv3x3": "https://github.com/ivanvig/2dconv-FPGA/tree/eebc20dc9074d3cd3e2a5724451b6f3cfb2e6f80",
+  "i2c-master": "https://github.com/alexforencich/verilog-i2c/tree/a65be4045e898a52e791c6ee71f8f79a7cd2e129",
+  "packet-switch": "https://github.com/alexforencich/verilog-axi/tree/516bd5dadc3365b7f9e225d2af8fe0b8d804fe53",
+  "rs-codec": "https://github.com/sean-galloway/RTLDesignSherpa/tree/7b1090405c850189c9a8777918b3917cdebb9856",
+  "rv32i-core": "https://github.com/AngeloJacobo/RISC-V/tree/b0ab05501abcb2a1bc882702d196dcbd1385be03",
+  "rv32im-core": "https://github.com/YosysHQ/picorv32/tree/ef203c2b0a3fb793280f5114941416c425c5b461",
+  "rvx-uart": "https://github.com/rafaelcalcada/rvx/tree/40513b64db061bd24b247ac290f16799697e50ac",
+  "sha256": "https://github.com/Sarkar22/sha256/tree/e3e53cf397ee9e358ada611e939cb1db7f8cca12",
+  "tensor-mac": "https://github.com/chinmaymahananda/systolic-mac-array/tree/1b778bfddd554368a52e66e681b7f5fc6061800d",
+  "udp-ip-rx": "https://github.com/alexforencich/verilog-ethernet/tree/77320a9471d19c7dd383914bc049e02d9f4f1ffb",
+  "usb-cdc": "https://github.com/ulixxe/usb_cdc/tree/6798bf42d43be81368d4e5e2c26b262b41e9fb6a"
+}

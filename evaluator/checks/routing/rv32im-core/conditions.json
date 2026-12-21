@@ -1,0 +1,1 @@
+{"design":"rv32im-core","hold_extra_ps":2.5,"level":1,"original_sdc":"f9db2161db22433994e953479a57bc3926181e5314f161c6916d292eec0021cd","period":1.5,"setup_extra_ps":150.0,"stage":"routing","task":"rv32im-core","testbench":"2250d52d4a313d01a46cbe1d7a9dded8ac17c8cc3481553f2a505753881072b0"}

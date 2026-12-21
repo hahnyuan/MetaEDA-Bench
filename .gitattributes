@@ -1,0 +1,11 @@
+# Frozen inputs and reference contexts are checked byte for byte.
+tasks/** -text
+evaluator/** -text
+data/notices/** -text
+
+# Keep machine-generated netlists and layouts out of code reviews by default.
+tasks/**/design.v linguist-generated=true
+tasks/**/input.def linguist-generated=true
+tasks/*/*/README.md linguist-generated=true
+evaluator/checks/**/baseline.json linguist-generated=true
+evaluator/checks/**/conditions.json linguist-generated=true

@@ -1,0 +1,1 @@
+{"design":"packet-switch","hold_extra_ps":5.0,"level":2,"original_sdc":"3551e69e27e9dab1e6b117f391f03e7bca35e0338f2513fc62779d3485c5484e","period":1.5,"setup_extra_ps":300.0,"stage":"drv-fixing","task":"packet-switch-natural","testbench":"ecb63a06c4a84b0ec5cb3b1db4316e3197971bee84950ee0ff28b3414c448b40"}

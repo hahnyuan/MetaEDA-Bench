@@ -1,0 +1,1 @@
+{"design":"axi-dma","hold_extra_ps":5.0,"level":2,"original_sdc":"8e961de9a4e1dfd3f521bd7e53cbf51f569e613965558a322ba21b4d3a5f8906","period":1.5,"setup_extra_ps":300.0,"stage":"routing","task":"axi-dma","testbench":"52c631931b86d22c767c8914e05443cb9534fa12c96ed1b07067b7a3a96b617f"}

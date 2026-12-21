@@ -58,6 +58,19 @@ def number(row, field):
 def quality(task, trial):
     """A strict pass matching all reference costs earns task quality q = 1."""
     stage, status = task["stage"], trial["status"]
+    hard = trial.get("hard_pass", "")
+    if "hard_pass" in trial and not hard and stage != "end-to-end":
+        raise ValueError("Missing hard_pass for a standalone task")
+    if hard not in ("", "True", "False"):
+        raise ValueError("Expected True, False or an empty hard_pass")
+    if hard == "False" and status in ("pass", "partial"):
+        raise ValueError("A credited submission must pass the hard checks")
+    if hard == "True" and status in ZERO and (stage, status) != ("cts", "failed"):
+        raise ValueError("Only CTS can pass the hard checks but earn zero")
+    if status != "partial":
+        for field in ("route_drc", "last_drc"):
+            if trial.get(field) and decimal(trial[field]) != 0:
+                raise ValueError(f"{field} applies only to partial routes")
     if status in ZERO:
         return 0.0
     if stage == "routing" and status == "partial":
@@ -67,8 +80,6 @@ def quality(task, trial):
         return geometry * nets / (nets + number(trial, "last_drc"))
     if status != "pass" or stage not in STAGES:
         raise ValueError(f"Cannot score {status!r} in {stage}")
-    if trial.get("route_drc") and decimal(trial["route_drc"]) != 0:
-        raise ValueError("A strict pass cannot have residual violations")
     if stage == "drv-fixing":
         n = number(task, "records")
         return (n + number(task, "edits")) / (n + number(trial, "edits"))
@@ -98,6 +109,8 @@ def score(trials):
     for line, trial in enumerate(trials, 2):
         try:
             name = trial["system"].strip()
+            if "\n" in name or "\r" in name:
+                raise ValueError("A system name must fit on one line")
             key = (trial["stage"], trial["design"])
             if not name or key not in tasks or key in systems[name]:
                 raise ValueError(f"Missing system, unknown task or duplicate: {name} {key}")

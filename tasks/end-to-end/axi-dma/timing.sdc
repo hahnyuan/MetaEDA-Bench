@@ -1,0 +1,9 @@
+set_units -time ns -capacitance fF
+create_clock -name core -period 1.500 [get_ports clk]
+set_input_delay -max 0.0 -clock core [get_ports {rst read_enable write_enable s_axis_read_desc_addr s_axis_read_desc_len s_axis_read_desc_tag s_axis_read_desc_user s_axis_read_desc_valid m_axis_read_data_tready s_axis_write_desc_addr s_axis_write_desc_len s_axis_write_desc_tag s_axis_write_desc_valid s_axis_write_data_tdata s_axis_write_data_tkeep s_axis_write_data_tvalid s_axis_write_data_tlast s_axis_write_data_tuser m_axi_awready m_axi_wready m_axi_bresp m_axi_bvalid m_axi_arready m_axi_rdata m_axi_rresp m_axi_rvalid}]
+set_input_delay -min 0.0 -clock core [get_ports {rst read_enable write_enable s_axis_read_desc_addr s_axis_read_desc_len s_axis_read_desc_tag s_axis_read_desc_user s_axis_read_desc_valid m_axis_read_data_tready s_axis_write_desc_addr s_axis_write_desc_len s_axis_write_desc_tag s_axis_write_desc_valid s_axis_write_data_tdata s_axis_write_data_tkeep s_axis_write_data_tvalid s_axis_write_data_tlast s_axis_write_data_tuser m_axi_awready m_axi_wready m_axi_bresp m_axi_bvalid m_axi_arready m_axi_rdata m_axi_rresp m_axi_rvalid}]
+set_output_delay -max 0.0 -clock core [all_outputs]
+set_output_delay -min 0.0 -clock core [all_outputs]
+set_input_transition 0.01 [get_ports {rst read_enable write_enable s_axis_read_desc_addr s_axis_read_desc_len s_axis_read_desc_tag s_axis_read_desc_user s_axis_read_desc_valid m_axis_read_data_tready s_axis_write_desc_addr s_axis_write_desc_len s_axis_write_desc_tag s_axis_write_desc_valid s_axis_write_data_tdata s_axis_write_data_tkeep s_axis_write_data_tvalid s_axis_write_data_tlast s_axis_write_data_tuser m_axi_awready m_axi_wready m_axi_bresp m_axi_bvalid m_axi_arready m_axi_rdata m_axi_rresp m_axi_rvalid}]
+set_clock_transition 0.01 [get_clocks core]
+set_load 1.0 [all_outputs]

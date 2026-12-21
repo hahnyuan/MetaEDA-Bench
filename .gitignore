@@ -4,4 +4,5 @@ __pycache__/
 /trial*/
 /runs/
 /metaeda-suite.tar.gz
+/metaeda-asap7.tar.gz
 .DS_Store
