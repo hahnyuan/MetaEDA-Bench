@@ -1,0 +1,7 @@
+/.metaeda/
+__pycache__/
+*.py[cod]
+/trial*/
+/runs/
+/metaeda-suite.tar.gz
+.DS_Store
