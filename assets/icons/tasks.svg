@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="36" viewBox="0 0 128 36">
+  <title>105 Tasks</title>
+  <rect x="2" y="1" width="124" height="34" rx="8" fill="#08786f"/>
+  <g transform="translate(14 8) scale(.83)" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></g>
+  <text x="41" y="23.3" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="600" fill="white">105 Tasks</text>
+</svg>

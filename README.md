@@ -1,28 +1,52 @@
-<h1 align="center">MetaEDA-Bench</h1>
-<p align="center"><strong>Can AI agents build the tools that design chips?</strong></p>
 <p align="center">
-  <a href="tasks/"><strong>Browse 105 tasks</strong></a> ·
-  <a href="tools/">Run a task</a> ·
-  <a href="data/">Reproduce scores</a> ·
-  <a href="https://metaeda-bench.com/files/metaeda-bench.pdf">Paper</a> ·
-  <a href="https://metaeda-bench.com/#layouts">Layout explorer</a>
+  <picture>
+    <source media="(max-width: 768px)" srcset="assets/banner-mobile.svg">
+    <img src="assets/banner.svg" width="100%" alt="MetaEDA-Bench — Can AI agents build the tools that design chips?">
+  </picture>
 </p>
 
-**15 circuits. Six independent stages. One end-to-end challenge per circuit.** Agents write their own design tools. The evaluator uses commercial EDA software to test what they produce.
+<p align="center">
+  <a href="tasks/"><img src="assets/icons/tasks.svg" height="32" alt="105 Tasks"></a>
+  <a href="https://metaeda-bench.com/"><img src="assets/icons/site.svg" height="32" alt="Website"></a>
+  <a href="https://metaeda-bench.com/files/metaeda-bench.pdf"><img src="assets/icons/paper.svg" height="32" alt="Paper"></a>
+  <a href="https://metaeda-bench.com/#layouts"><img src="assets/icons/layouts.svg" height="32" alt="Layouts"></a>
+  <a href="https://github.com/hahnyuan/MetaEDA-Bench/releases/tag/v1.1.0"><img src="assets/icons/release.svg" height="32" alt="v1.1.0"></a>
+</p>
 
-| Start here | What the agent builds | Time |
-|:--|:--|--:|
-| [I²C master · RTL](tasks/rtl-coding/i2c-master/) | A controller that follows a cycle-by-cycle protocol | 1 h |
-| [RV32IM · Routing](tasks/routing/rv32im-core/) | A router for a fixed placement and clock tree | 4 h |
-| [RV32IM · End-to-end](tasks/end-to-end/rv32im-core/) | A processor and the tools that generate its RTL, gates and layout | 12 h |
+**MetaEDA-Bench** tests whether AI agents can write their own chip design tools. On each of **15 circuits**, agents solve six tasks with fixed inputs and one **end-to-end** challenge, from specification to routed layout. Commercial EDA tools check the results.
 
-**Why test both scopes?** GPT and DeepSeek both failed to route the fixed RV32IM design. Both delivered accepted layouts when they could choose the gates and move the pins. These tasks also differ in time budget and timing constraints, so the comparison does not isolate the effect of design freedom.
+## <img src="assets/icons/views.svg" width="24" alt=""> Inside the RV32IM
 
-[![Six standalone tasks fix the input to one design stage. The end-to-end task starts from a specification and allows the agent to design the entire flow.](data/overview.png)](tasks/)
+Select a view to explore **GPT-6.3 Astra’s end-to-end submission**. All three show the same accepted layout.
 
-## Explore the benchmark
+<table>
+  <tr>
+    <td width="33%" align="center">
+      <a href="https://metaeda-bench.com/#layouts/rv32im-core/codex/A/placement">
+        <img src="assets/layouts/rv32im-placement.webp" alt="Cell placement"><br>
+        <strong>Placement</strong>
+      </a>
+    </td>
+    <td width="33%" align="center">
+      <a href="https://metaeda-bench.com/#layouts/rv32im-core/codex/A/clock">
+        <img src="assets/layouts/rv32im-clock.webp" alt="Clock distribution"><br>
+        <strong>Clock tree</strong>
+      </a>
+    </td>
+    <td width="33%" align="center">
+      <a href="https://metaeda-bench.com/#layouts/rv32im-core/codex/A/signal">
+        <img src="assets/layouts/rv32im-signal.webp" alt="Signal wires"><br>
+        <strong>Routing</strong>
+      </a>
+    </td>
+  </tr>
+</table>
 
-All [105 tasks](tasks/) are in Git. Each directory contains the original prompt, interface contract, timing constraints and stage inputs. The prompts are in English; many contracts include Chinese text. Browse them without installing any software.
+**Design freedom changes the routing problem.** GPT and DeepSeek both failed the [standalone routing task](tasks/routing/rv32im-core/) with a fixed placement and clock tree. Both delivered accepted RV32IM layouts when they could choose the gates and place the pins themselves. The end-to-end task also allowed more time and used looser timing constraints. [Compare the two processors →](https://metaeda-bench.com/#layouts/rv32im-core/codex/A/composite/pi-A)
+
+## <img src="assets/icons/start.svg" width="24" alt=""> Quick start
+
+Use Python 3.10+ to browse tasks and reproduce the paper’s scores. No model calls, EDA licenses or extra packages are needed for these commands.
 
 ```bash
 git clone https://github.com/hahnyuan/MetaEDA-Bench.git
@@ -31,21 +55,46 @@ python3 metaeda.py list --design rv32im-core
 python3 score.py
 ```
 
-Python 3.10+ and the standard library are enough to list tasks and recompute scores. To run a design check, follow the [ASAP7, Docker and EDA setup guide](tools/).
+## <img src="assets/icons/circuit.svg" width="24" alt=""> Choose a task
 
-## Reference results
+| Start here | What the agent builds | Time |
+|:--|:--|--:|
+| [I²C master · RTL](tasks/rtl-coding/i2c-master/) | A controller that follows a cycle-by-cycle protocol | 1 h |
+| [RV32IM · Routing](tasks/routing/rv32im-core/) | A router for a fixed placement and clock tree | 4 h |
+| [RV32IM · End-to-end](tasks/end-to-end/rv32im-core/) | A processor and the tools that generate its RTL, gates and layout | 12 h |
 
-| System | Overall | RTL | Netlist | Place | CTS | Route | Repair | End-to-end |
-|:--|--:|--:|--:|--:|--:|--:|--:|--:|
-| GPT-6.3 Astra | **127.0** | 130.9 | 201.1 | 160.7 | 66.6 | 64.2 | 131.7 | 170.5 |
-| DeepSeek-V4.1-Flash-1214 | **56.1** | 80.0 | 117.1 | 140.3 | 44.9 | 1.7 | 43.5 | 13.6 |
-| MiniMax M4 | **32.0** | 53.7 | 71.9 | 81.9 | 21.1 | 0.0 | 19.9 | 0.0 |
+All [105 task directories](tasks/) contain a prompt, interface contract, timing constraints and stage inputs. Prompts are in English; many contracts include Chinese text.
 
-**100 is the reference, not a ceiling.** The [315 trial records](data/trials.csv) capture both acceptance and measured costs. Only routing allows partial credit. See the [scoring rules and AXI DMA correction](data/) for details.
+To run a design check, follow the [ASAP7, Docker and EDA setup guide](tools/). The [public evaluator](evaluator/) describes which checks run locally and how they differ from final verification.
 
-Local checks use public tests. The [evaluation guide](evaluator/) explains how they differ from the paper’s frozen submissions, hidden tests and independent audits.
+## <img src="assets/icons/results.svg" width="24" alt=""> Benchmark results
 
-## Citation and license
+| System | Score | Stages | Full flow |
+|:--|--:|--:|--:|
+| GPT-6.3 Astra | **127.0** | 79/90 | 15/15 |
+| DeepSeek Flash | **56.1** | 55/90 | 7/15 |
+| MiniMax M4 | **32.0** | 33/90 | 0/15 |
+
+Counts are **strict passes** across the 90 standalone tasks and 15 end-to-end designs. Eight more DeepSeek routes earned partial credit. The score also rewards efficient use of area, wiring and vias. **100 is the reference, not a ceiling.**
+
+DeepSeek Flash denotes DeepSeek-V4.1-Flash-1214. Read the [scoring rules](data/) or run `python3 -m tools.results` to inspect the [315 trials](data/trials.csv). Count `strict_pass=True` by system and task scope to reproduce the pass counts.
+
+<details>
+<summary><strong>See all seven component scores</strong></summary>
+
+| Task | GPT | DeepSeek | M4 |
+|:--|--:|--:|--:|
+| RTL | 130.9 | 80.0 | 53.7 |
+| Netlist | 201.1 | 117.1 | 71.9 |
+| Placement | 160.7 | 140.3 | 81.9 |
+| Clock tree | 66.6 | 44.9 | 21.1 |
+| Routing | 64.2 | 1.7 | 0.0 |
+| Repair | 131.7 | 43.5 | 19.9 |
+| End-to-end | 170.5 | 13.6 | 0.0 |
+
+</details>
+
+## <img src="assets/icons/cite.svg" width="24" alt=""> Citation and license
 
 ```bibtex
 @misc{ren2026metaeda,
