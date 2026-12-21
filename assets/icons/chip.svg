@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-labelledby="chip-title">
+  <title id="chip-title">MetaEDA-Bench mark</title>
+  <defs>
+    <linearGradient id="shell" x1="8" y1="7" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17233f"/>
+      <stop offset="1" stop-color="#0b1226"/>
+    </linearGradient>
+    <linearGradient id="die" x1="14" y1="13" x2="34" y2="35" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3c70ff"/>
+      <stop offset="1" stop-color="#2045c3"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#7894e8" stroke-width="2.2" stroke-linecap="round">
+    <path d="M9 15H4M9 24H3M9 33H4M39 15h5M39 24h6M39 33h5M15 9V4M24 9V3M33 9V4M15 39v5M24 39v6M33 39v-5"/>
+  </g>
+  <rect x="8" y="8" width="32" height="32" rx="9" fill="url(#shell)" stroke="#2e4b93" stroke-width="1.5"/>
+  <rect x="14" y="14" width="20" height="20" rx="5" fill="url(#die)"/>
+  <path d="M19 20h10M19 24h6M19 28h10" stroke="#dce7ff" stroke-width="2" stroke-linecap="round" opacity=".92"/>
+  <circle cx="29" cy="24" r="2.2" fill="#f3bf5b"/>
+</svg>

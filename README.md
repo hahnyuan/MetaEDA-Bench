@@ -1,42 +1,44 @@
 <p align="center">
+  <a href="https://metaeda-bench.com/">
   <picture>
-    <source media="(max-width: 768px)" srcset="assets/banner-mobile.svg">
-    <img src="assets/banner.svg" width="100%" alt="MetaEDA-Bench — Can AI agents build the tools that design chips?">
+    <source media="(max-width: 768px)" srcset="assets/banner-mobile.jpg">
+    <img src="assets/banner.jpg" width="100%" alt="MetaEDA-Bench — Can AI agents build the tools that design chips?">
   </picture>
+  </a>
 </p>
 
 <p align="center">
-  <a href="tasks/"><img src="assets/icons/tasks.svg" height="32" alt="105 Tasks"></a>
-  <a href="https://metaeda-bench.com/"><img src="assets/icons/site.svg" height="32" alt="Website"></a>
-  <a href="https://metaeda-bench.com/files/metaeda-bench.pdf"><img src="assets/icons/paper.svg" height="32" alt="Paper"></a>
-  <a href="https://metaeda-bench.com/#layouts"><img src="assets/icons/layouts.svg" height="32" alt="Layouts"></a>
-  <a href="https://github.com/hahnyuan/MetaEDA-Bench/releases/tag/v1.1.0"><img src="assets/icons/release.svg" height="32" alt="v1.1.0"></a>
+  <a href="tasks/"><img src="assets/icons/tasks.svg" height="36" alt="105 Tasks"></a>
+  <a href="https://metaeda-bench.com/"><img src="assets/icons/site.svg" height="36" alt="Website"></a>
+  <a href="https://metaeda-bench.com/files/metaeda-bench.pdf?v=24r1"><img src="assets/icons/paper.svg" height="36" alt="Paper"></a>
+  <a href="https://metaeda-bench.com/#layouts"><img src="assets/icons/layouts.svg" height="36" alt="Layouts"></a>
+  <a href="https://github.com/hahnyuan/MetaEDA-Bench/releases/tag/v1.1.0"><img src="assets/icons/release.svg" height="36" alt="v1.1.0"></a>
 </p>
 
 **MetaEDA-Bench** tests whether AI agents can write their own chip design tools. On each of **15 circuits**, agents solve six tasks with fixed inputs and one **end-to-end** challenge, from specification to routed layout. Commercial EDA tools check the results.
 
-## <img src="assets/icons/views.svg" width="24" alt=""> Inside the RV32IM
+## <img src="assets/icons/views.svg" width="24" alt=""> Inside the RV32IM processor
 
 Select a view to explore **GPT-6.3 Astra’s end-to-end submission**. All three show the same accepted layout.
 
 <table>
   <tr>
-    <td width="33%" align="center">
+    <td width="33%" align="center" valign="top">
       <a href="https://metaeda-bench.com/#layouts/rv32im-core/codex/A/placement">
         <img src="assets/layouts/rv32im-placement.webp" alt="Cell placement"><br>
         <strong>Placement</strong>
       </a>
     </td>
-    <td width="33%" align="center">
+    <td width="33%" align="center" valign="top">
       <a href="https://metaeda-bench.com/#layouts/rv32im-core/codex/A/clock">
         <img src="assets/layouts/rv32im-clock.webp" alt="Clock distribution"><br>
         <strong>Clock tree</strong>
       </a>
     </td>
-    <td width="33%" align="center">
+    <td width="33%" align="center" valign="top">
       <a href="https://metaeda-bench.com/#layouts/rv32im-core/codex/A/signal">
         <img src="assets/layouts/rv32im-signal.webp" alt="Signal wires"><br>
-        <strong>Routing</strong>
+        <strong>Signal routing</strong>
       </a>
     </td>
   </tr>
@@ -71,9 +73,9 @@ To run a design check, follow the [ASAP7, Docker and EDA setup guide](tools/). T
 
 | System | Score | Stages | Full flow |
 |:--|--:|--:|--:|
-| GPT-6.3 Astra | **127.0** | 79/90 | 15/15 |
-| DeepSeek Flash | **56.1** | 55/90 | 7/15 |
-| MiniMax M4 | **32.0** | 33/90 | 0/15 |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/openai-dark.svg"><img src="assets/icons/openai.svg" width="20" height="20" alt=""></picture> GPT-6.3 Astra | **127.0** | 79/90 | 15/15 |
+| <img src="assets/icons/deepseek-color.svg" width="20" height="20" alt=""> DeepSeek Flash | **56.1** | 55/90 | 7/15 |
+| <img src="assets/icons/minimax-color.svg" width="20" height="20" alt=""> MiniMax M4 | **32.0** | 33/90 | 0/15 |
 
 Counts are **strict passes** across the 90 standalone tasks and 15 end-to-end designs. Eight more DeepSeek routes earned partial credit. The score also rewards efficient use of area, wiring and vias. **100 is the reference, not a ceiling.**
 
