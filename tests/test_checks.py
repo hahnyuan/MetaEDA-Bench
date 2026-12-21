@@ -3,12 +3,14 @@
 import contextlib
 import io
 import json
+import os
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
 
-from tools.check import candidates, validate_submission
+from tools.check import candidates, check, validate_submission
 from tools.fetch import fetch
 from tools.reports import show, summarize
 
@@ -43,13 +45,32 @@ class Feedback(unittest.TestCase):
 
     def test_truncated_report_does_not_hide_exit_status(self):
         with tempfile.TemporaryDirectory() as tmp:
-            (Path(tmp) / "physical.json").write_text("{")
-            with contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()):
-                show("end-to-end", Path(tmp), 7)
-            self.assertIn("STATUS=FAIL", out.getvalue())
+            for broken in ("{", "null", "[]"):
+                (Path(tmp) / "physical.json").write_text(broken)
+                with contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()):
+                    show("end-to-end", Path(tmp), 7)
+                self.assertIn("STATUS=FAIL", out.getvalue())
 
 
 class Inputs(unittest.TestCase):
+    @patch.dict(os.environ, METAEDA_IMAGE="test-image")
+    def test_public_entry_hands_a_snapshot_to_docker(self):
+        def run(image, stage, design, scratch, output, options):
+            self.assertEqual((image, stage, design), ("test-image", "end-to-end", "i2c-master"))
+            self.assertEqual(options, ["rtl"])
+            self.assertEqual((scratch / "in/rtl.v").read_text(), "module i2c_master; endmodule")
+            self.assertTrue(output.is_dir())
+            return subprocess.CompletedProcess([], 0)
+
+        with tempfile.TemporaryDirectory() as tmp, patch("tools.docker.run", side_effect=run) as docker:
+            work = Path(tmp).resolve()
+            (work / ".task").write_text("end-to-end i2c-master")
+            (work / "rtl.v").write_text("module i2c_master; endmodule")
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                check(work, ["rtl"])
+            docker.assert_called_once()
+            self.assertIn("STATUS=PASS", out.getvalue())
+
     def test_design_only_verilog(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "rtl.v"

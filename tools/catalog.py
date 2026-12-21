@@ -38,11 +38,15 @@ def card(stage, design, task):
         if stage == "drv-fixing":
             inputs.append("input-validation.json")
         candidate = "solution.v" if stage in ("rtl-coding", "synthesis") else "solution.def"
-        output = f"Edit `{task_path(stage, design) / candidate}` in the workspace. [Starter file]({candidate})"
+        if candidate == "solution.def":
+            output = "Start from [input.def](input.def). [solution.def](solution.def) is a submission placeholder."
+        else:
+            output = "Start from the [Verilog interface](solution.v)."
+        output += f" Submit `{task_path(stage, design) / candidate}`."
         check = "./check.sh"
     links = " · ".join(f"[{name}]({name})" for name in inputs)
     if stage != "end-to-end":
-        links += "\n\nIn the workspace, the contract is named `README.md`."
+        links += f"\n\nWorkspace contract: `{task_path(stage, design) / 'README.md'}`."
     run = f"runs/{design}-{stage}"
     return f"""[All 105 tasks](../../) / [Setup](../../../tools/) / [Scoring](../../../data/)
 
@@ -58,7 +62,7 @@ def card(stage, design, task):
 
 **Final scoring.** {cost} [Search feedback and final scoring](../../../data/) can differ.
 
-From the repository root, after [installing ASAP7](../../../tools/):
+After [setting up ASAP7 and the Docker image](../../../tools/), start at the repository root:
 
 ```bash
 python3 metaeda.py init {stage} {design} {run}

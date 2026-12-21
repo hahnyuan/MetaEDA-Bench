@@ -9,7 +9,10 @@ def read_report(output):
                  "cells/simulation.json", "rtl/simulation.json"):
         for path in output.glob(name):
             try:
-                return json.loads(path.read_text())
+                report = json.loads(path.read_text())
+                if not isinstance(report, dict):
+                    raise ValueError("Expected a JSON object")
+                return report
             except (OSError, ValueError) as error:
                 print(f"Cannot read {path}: {error}", file=sys.stderr)
                 return {}
@@ -17,7 +20,8 @@ def read_report(output):
 
 
 def summarize(stage, report, passed):
-    summary = {key: report[key] for key in ("error", "metrics", "core_area", "area", "conditions")
+    summary = {key: report[key] for key in ("error", "metrics", "core_area", "area", "conditions",
+                                                "cts_entry", "clock_quality")
                if key in report}
     for name in ("synthesis", "analysis"):
         section = report.get(name)

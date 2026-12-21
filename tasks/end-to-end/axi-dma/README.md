@@ -12,7 +12,7 @@ Deliver `rtl.v`, `cells.v` and `top.def` with `build.py`, supporting sources and
 
 **Final scoring.** Minimize non-filler cell area, wire length and via count. Include clocks and exclude power nets. Die area is diagnostic only. [Search feedback and final scoring](../../../data/) can differ.
 
-From the repository root, after [installing ASAP7](../../../tools/):
+After [setting up ASAP7 and the Docker image](../../../tools/), start at the repository root:
 
 ```bash
 python3 metaeda.py init end-to-end axi-dma runs/axi-dma-end-to-end

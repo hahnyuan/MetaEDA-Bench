@@ -2,7 +2,7 @@
 
 [Setup](../tools/) · [All tasks](../tasks/) · [Final scoring](../data/)
 
-Run these commands inside an initialized workspace. The original prompts refer to this directory as `/work`. Standalone contracts appear as `README.md` in the workspace, and repair directories carry the original `-natural` suffix.
+Run these commands inside an initialized workspace. The original prompts refer to this directory as `/work`. Standalone contracts appear at `benchmark/<stage>/<design>/README.md`. Repair directories carry the original `-natural` suffix. Run checks from the workspace root.
 
 | Workspace | Command | Input |
 |:--|:--|:--|

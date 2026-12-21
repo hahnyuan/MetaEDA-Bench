@@ -91,6 +91,26 @@ class Bundle(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "endpoints"):
             check_correspondence(layout, ports, netlist)
 
+    def test_readback_matches_all_base_clocks_and_loads(self):
+        sys.path[:0] = [str(workspace.EVALUATOR / name) for name in ("eval", "public")]
+        try:
+            from readback import convert_timing, verify_timing
+        finally:
+            del sys.path[:2]
+        for source in (workspace.TASKS / "end-to-end").glob("*/timing.sdc"):
+            with self.subTest(source=source), tempfile.TemporaryDirectory() as tmp:
+                out = Path(tmp)
+                (out / "inputs").mkdir()
+                timing = out / "inputs/timing.sdc"
+                timing.write_bytes(source.read_bytes())
+                period = convert_timing(out)
+                text = timing.read_text()
+                self.assertEqual(verify_timing(text, period), period)
+                with_options = text.replace("set_load ", "set_load -pin_load ")
+                self.assertEqual(verify_timing(with_options, period), period)
+                with self.assertRaises(ValueError):
+                    verify_timing(text.replace("set_load 1.0", "set_load 2.0"), period)
+
     def test_task_index_and_cards(self):
         for path, content in pages():
             self.assertEqual(path.read_text(), content, path)

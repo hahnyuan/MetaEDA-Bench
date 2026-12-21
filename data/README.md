@@ -37,7 +37,7 @@ The overall score is **100 × (geometric mean of 1 + q across all 105 tasks − 
 
 ## Score another panel
 
-Use `python3 score.py my_trials.csv` with the [same columns](trials.csv) and one row per system, stage and design. Supply `pass`, `partial`, `failed`, `timeout` or `interrupted` as the status. Report area in µm² and length in µm. Leave unused cost fields blank. If you include `hard_pass`, use `True` or `False` for every standalone task. A blank end-to-end value means no separate hard-check result was recorded. The scorer takes adjudicated outcomes and measured costs as inputs. It does not infer them from a local check.
+Use `python3 score.py my_trials.csv` with the [same columns](trials.csv) and one row per system, stage and design. Supply `pass`, `partial`, `failed`, `timeout` or `interrupted` as the status. Report area in µm² and length in µm. Leave unused cost fields blank. You can omit the entire `hard_pass` column. If you include it, use `True` or `False` for every standalone task. A blank end-to-end value means no separate hard-check result was recorded. The scorer takes adjudicated outcomes and measured costs as inputs. It does not infer them from a local check.
 
 ## AXI DMA correction
 

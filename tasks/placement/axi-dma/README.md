@@ -8,13 +8,13 @@ Place the supplied cells and I/O pins. The evaluator builds the clock tree and r
 
 [Task prompt](TASK.md) · [contract.md](contract.md) · [timing.sdc](timing.sdc) · [design.v](design.v) · [input.def](input.def) · [constraints/](constraints/)
 
-In the workspace, the contract is named `README.md`.
+Workspace contract: `benchmark/placement/axi-dma/README.md`.
 
-Edit `benchmark/placement/axi-dma/solution.def` in the workspace. [Starter file](solution.def)
+Start from [input.def](input.def). [solution.def](solution.def) is a submission placeholder. Submit `benchmark/placement/axi-dma/solution.def`.
 
 **Final scoring.** Minimize core area while meeting timing and design rules after routing. [Search feedback and final scoring](../../../data/) can differ.
 
-From the repository root, after [installing ASAP7](../../../tools/):
+After [setting up ASAP7 and the Docker image](../../../tools/), start at the repository root:
 
 ```bash
 python3 metaeda.py init placement axi-dma runs/axi-dma-placement

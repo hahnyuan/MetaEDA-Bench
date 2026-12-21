@@ -8,13 +8,13 @@ Repair violations in a routed design while preserving its function and fixed geo
 
 [Task prompt](TASK.md) · [contract.md](contract.md) · [timing.sdc](timing.sdc) · [design.v](design.v) · [input.def](input.def) · [constraints/](constraints/) · [input-validation.json](input-validation.json)
 
-In the workspace, the contract is named `README.md`.
+Workspace contract: `benchmark/drv-fixing/conv3x3-natural/README.md`.
 
-Edit `benchmark/drv-fixing/conv3x3-natural/solution.def` in the workspace. [Starter file](solution.def)
+Start from [input.def](input.def). [solution.def](solution.def) is a submission placeholder. Submit `benchmark/drv-fixing/conv3x3-natural/solution.def`.
 
 **Final scoring.** Clear all violations, then minimize changed net and cell records. [Search feedback and final scoring](../../../data/) can differ.
 
-From the repository root, after [installing ASAP7](../../../tools/):
+After [setting up ASAP7 and the Docker image](../../../tools/), start at the repository root:
 
 ```bash
 python3 metaeda.py init drv-fixing conv3x3 runs/conv3x3-drv-fixing

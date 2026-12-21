@@ -54,6 +54,21 @@ def instrument(out):
     manifest.write_text(json.dumps(info, indent=2))
 
 
+def verify_timing(actual, ps):
+    match = re.search(r"create_clock .*?-period ([0-9.]+)", actual)
+    if not match:
+        raise ValueError("Missing readback clock period")
+    measured = float(match[1])
+    if not abs(measured - ps) < 0.0011:
+        raise ValueError("Readback changed the clock period")
+    if not re.search(r"set_input_transition 10(?:\.0+)? ", actual):
+        raise ValueError("Unexpected readback input transition")
+    for cmd, value in [("clock_transition", 10), ("load", 1)]:
+        if not re.search(rf"set_{cmd}\s+(?:[^\n]*?\s+)?{value}(?:\.0+)? ", actual):
+            raise ValueError(f"Unexpected readback {cmd}")
+    return measured
+
+
 def readback(task, top, incoming, data):
     """Import the submitted DEF, never place, route or repair it."""
     layout = Def.read(incoming / "top.def")
@@ -75,17 +90,7 @@ def readback(task, top, incoming, data):
     stages.stage(out, "analyze")
     result = out / "analyze"
     actual = (result / "analyze.sdc").read_text()
-    match = re.search(r"create_clock .*?-period ([0-9.]+)", actual)
-    if not match:
-        raise ValueError("Missing readback clock period")
-    measured = float(match[1])
-    if not abs(measured - ps) < 0.0011:
-        raise ValueError("Readback changed the clock period")
-    if not re.search(r"set_input_transition 10(?:\.0+)? ", actual):
-        raise ValueError("Unexpected readback input transition")
-    for cmd, value in [("clock_transition", 10), ("load", 1)]:
-        if not re.search(rf"set_{cmd} .*? {value}(?:\.0+)? ", actual):
-            raise ValueError(f"Unexpected readback {cmd}")
+    measured = verify_timing(actual, ps)
     diagnostics = import_diagnostics(result)
     metrics = read_metrics(result)
     drc = drc_report(result / "drc.rpt")

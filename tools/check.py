@@ -1,6 +1,7 @@
 """Select candidate files, validate submissions and run a local public check."""
 
 import os
+from pathlib import Path
 import re
 import shutil
 import tempfile

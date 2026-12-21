@@ -8,13 +8,13 @@ Build and route the clock tree on a fixed placement. The evaluator routes the da
 
 [Task prompt](TASK.md) · [contract.md](contract.md) · [timing.sdc](timing.sdc) · [design.v](design.v) · [input.def](input.def) · [constraints/](constraints/)
 
-In the workspace, the contract is named `README.md`.
+Workspace contract: `benchmark/cts/rv32i-core/README.md`.
 
-Edit `benchmark/cts/rv32i-core/solution.def` in the workspace. [Starter file](solution.def)
+Start from [input.def](input.def). [solution.def](solution.def) is a submission placeholder. Submit `benchmark/cts/rv32i-core/solution.def`.
 
 **Final scoring.** Minimize clock wire length and via count. Residual violations at either checkpoint earn zero credit. [Search feedback and final scoring](../../../data/) can differ.
 
-From the repository root, after [installing ASAP7](../../../tools/):
+After [setting up ASAP7 and the Docker image](../../../tools/), start at the repository root:
 
 ```bash
 python3 metaeda.py init cts rv32i-core runs/rv32i-core-cts
