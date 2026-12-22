@@ -1,0 +1,316 @@
+system,stage,design,status,area_um2,wire_um,vias,edits,route_drc,last_drc,hard_pass
+GPT-6.2 Sol,rtl-coding,aes128-block,pass,1163.601,,,,,,True
+GPT-6.2 Sol,rtl-coding,axi-dma,pass,685.07,,,,,,True
+GPT-6.2 Sol,rtl-coding,axis-switch,pass,221.383,,,,,,True
+GPT-6.2 Sol,rtl-coding,cache-controller,pass,705.57,,,,,,True
+GPT-6.2 Sol,rtl-coding,conv3x3,pass,374.516,,,,,,True
+GPT-6.2 Sol,rtl-coding,i2c-master,pass,68.336,,,,,,True
+GPT-6.2 Sol,rtl-coding,packet-switch,pass,587.107,,,,,,True
+GPT-6.2 Sol,rtl-coding,rs-codec,pass,873.065,,,,,,True
+GPT-6.2 Sol,rtl-coding,rv32i-core,pass,890.663,,,,,,True
+GPT-6.2 Sol,rtl-coding,rv32im-core,pass,1158.745,,,,,,True
+GPT-6.2 Sol,rtl-coding,rvx-uart,pass,104.101,,,,,,True
+GPT-6.2 Sol,rtl-coding,sha256,pass,760.843,,,,,,True
+GPT-6.2 Sol,rtl-coding,tensor-mac,pass,2263.166,,,,,,True
+GPT-6.2 Sol,rtl-coding,udp-ip-rx,pass,175.835,,,,,,True
+GPT-6.2 Sol,rtl-coding,usb-cdc,pass,436.963,,,,,,True
+GPT-6.2 Sol,synthesis,aes128-block,pass,299.663,,,,,,True
+GPT-6.2 Sol,synthesis,axi-dma,pass,398.69,,,,,,True
+GPT-6.2 Sol,synthesis,axis-switch,pass,159.855,,,,,,True
+GPT-6.2 Sol,synthesis,cache-controller,pass,517.809,,,,,,True
+GPT-6.2 Sol,synthesis,conv3x3,pass,191.435,,,,,,True
+GPT-6.2 Sol,synthesis,i2c-master,pass,33.242,,,,,,True
+GPT-6.2 Sol,synthesis,packet-switch,pass,164.783,,,,,,True
+GPT-6.2 Sol,synthesis,rs-codec,pass,322.685,,,,,,True
+GPT-6.2 Sol,synthesis,rv32i-core,pass,485.806,,,,,,True
+GPT-6.2 Sol,synthesis,rv32im-core,pass,512.108,,,,,,True
+GPT-6.2 Sol,synthesis,rvx-uart,pass,76.647,,,,,,True
+GPT-6.2 Sol,synthesis,sha256,pass,541.924,,,,,,True
+GPT-6.2 Sol,synthesis,tensor-mac,pass,827.065,,,,,,True
+GPT-6.2 Sol,synthesis,udp-ip-rx,pass,133.159,,,,,,True
+GPT-6.2 Sol,synthesis,usb-cdc,failed,,,,,,,False
+GPT-6.2 Sol,placement,aes128-block,pass,3307.3271999999997,,,,,,True
+GPT-6.2 Sol,placement,axi-dma,pass,3401.222399999999,,,,,,True
+GPT-6.2 Sol,placement,axis-switch,pass,350.96976,,,,,,True
+GPT-6.2 Sol,placement,cache-controller,pass,735.469632,,,,,,True
+GPT-6.2 Sol,placement,conv3x3,pass,394.70976,,,,,,True
+GPT-6.2 Sol,placement,i2c-master,pass,63.56879999999999,,,,,,True
+GPT-6.2 Sol,placement,packet-switch,pass,1542.5834400000003,,,,,,True
+GPT-6.2 Sol,placement,rs-codec,pass,1076.5288799999998,,,,,,True
+GPT-6.2 Sol,placement,rv32i-core,pass,980.9423999999998,,,,,,True
+GPT-6.2 Sol,placement,rv32im-core,pass,1469.9556000000002,,,,,,True
+GPT-6.2 Sol,placement,rvx-uart,pass,116.64000000000001,,,,,,True
+GPT-6.2 Sol,placement,sha256,pass,996.7911839999999,,,,,,True
+GPT-6.2 Sol,placement,tensor-mac,pass,2229.1822079999997,,,,,,True
+GPT-6.2 Sol,placement,udp-ip-rx,pass,236.77920000000003,,,,,,True
+GPT-6.2 Sol,placement,usb-cdc,pass,388.4112,,,,,,True
+GPT-6.2 Sol,cts,aes128-block,pass,,2768.536,9395,,,,True
+GPT-6.2 Sol,cts,axi-dma,pass,,6171.255,22659,,,,True
+GPT-6.2 Sol,cts,axis-switch,pass,,705.779,1830,,,,True
+GPT-6.2 Sol,cts,cache-controller,pass,,1521.195,5295,,,,True
+GPT-6.2 Sol,cts,conv3x3,pass,,509.8,1309,,,,True
+GPT-6.2 Sol,cts,i2c-master,pass,,92.328,319,,,,True
+GPT-6.2 Sol,cts,packet-switch,pass,,2902.703,9933,,,,True
+GPT-6.2 Sol,cts,rs-codec,pass,,2188.949,6058,,,,True
+GPT-6.2 Sol,cts,rv32i-core,failed,,,,,,,True
+GPT-6.2 Sol,cts,rv32im-core,pass,,3673.614,6841,,,,True
+GPT-6.2 Sol,cts,rvx-uart,pass,,186.03,631,,,,True
+GPT-6.2 Sol,cts,sha256,pass,,1579.862,5553,,,,True
+GPT-6.2 Sol,cts,tensor-mac,pass,,4075.089,15012,,,,True
+GPT-6.2 Sol,cts,udp-ip-rx,pass,,379.422,1190,,,,True
+GPT-6.2 Sol,cts,usb-cdc,pass,,622.777,1999,,,,True
+GPT-6.2 Sol,routing,aes128-block,partial,,,,,1454,1479,True
+GPT-6.2 Sol,routing,axi-dma,partial,,,,,299,299,True
+GPT-6.2 Sol,routing,axis-switch,pass,,8741.628,27258,,,,True
+GPT-6.2 Sol,routing,cache-controller,partial,,,,,488,488,True
+GPT-6.2 Sol,routing,conv3x3,pass,,7415.365,26663,,,,True
+GPT-6.2 Sol,routing,i2c-master,pass,,1190.109,5020,,,,True
+GPT-6.2 Sol,routing,packet-switch,pass,,34296.07,116285,,,,True
+GPT-6.2 Sol,routing,rs-codec,pass,,19838.994,70445,,,,True
+GPT-6.2 Sol,routing,rv32i-core,partial,,,,,505,505,True
+GPT-6.2 Sol,routing,rv32im-core,partial,,,,,240,187,True
+GPT-6.2 Sol,routing,rvx-uart,pass,,1937.285,7947,,,,True
+GPT-6.2 Sol,routing,sha256,pass,,25448.102,64696,,,,True
+GPT-6.2 Sol,routing,tensor-mac,partial,,,,,1332,1420,True
+GPT-6.2 Sol,routing,udp-ip-rx,pass,,5520.828,16872,,,,True
+GPT-6.2 Sol,routing,usb-cdc,partial,,,,,360,360,True
+GPT-6.2 Sol,drv-fixing,aes128-block,pass,,,,290,,,True
+GPT-6.2 Sol,drv-fixing,axi-dma,pass,,,,164,,,True
+GPT-6.2 Sol,drv-fixing,axis-switch,failed,,,,,,,False
+GPT-6.2 Sol,drv-fixing,cache-controller,pass,,,,43,,,True
+GPT-6.2 Sol,drv-fixing,conv3x3,pass,,,,16,,,True
+GPT-6.2 Sol,drv-fixing,i2c-master,pass,,,,4,,,True
+GPT-6.2 Sol,drv-fixing,packet-switch,pass,,,,256,,,True
+GPT-6.2 Sol,drv-fixing,rs-codec,pass,,,,54,,,True
+GPT-6.2 Sol,drv-fixing,rv32i-core,pass,,,,224,,,True
+GPT-6.2 Sol,drv-fixing,rv32im-core,pass,,,,345,,,True
+GPT-6.2 Sol,drv-fixing,rvx-uart,pass,,,,13,,,True
+GPT-6.2 Sol,drv-fixing,sha256,pass,,,,145,,,True
+GPT-6.2 Sol,drv-fixing,tensor-mac,pass,,,,245,,,True
+GPT-6.2 Sol,drv-fixing,udp-ip-rx,pass,,,,28,,,True
+GPT-6.2 Sol,drv-fixing,usb-cdc,pass,,,,31,,,True
+GPT-6.2 Sol,end-to-end,aes128-block,failed,,,,,,,
+GPT-6.2 Sol,end-to-end,axi-dma,failed,,,,,,,
+GPT-6.2 Sol,end-to-end,axis-switch,pass,260.53002,14648.523,31418,,,,
+GPT-6.2 Sol,end-to-end,cache-controller,pass,740.82438,17814.596,34921,,,,
+GPT-6.2 Sol,end-to-end,conv3x3,failed,,,,,,,
+GPT-6.2 Sol,end-to-end,i2c-master,pass,75.26196,2236.824,6874,,,,
+GPT-6.2 Sol,end-to-end,packet-switch,failed,,,,,,,
+GPT-6.2 Sol,end-to-end,rs-codec,failed,,,,,,,
+GPT-6.2 Sol,end-to-end,rv32i-core,pass,1167.0561,107248.565,152208,,,,
+GPT-6.2 Sol,end-to-end,rv32im-core,pass,1457.88336,278149.395,148199,,,,
+GPT-6.2 Sol,end-to-end,rvx-uart,pass,123.37596,3116.844,10689,,,,
+GPT-6.2 Sol,end-to-end,sha256,failed,,,,,,,
+GPT-6.2 Sol,end-to-end,tensor-mac,pass,2509.6554,66709.226,154858,,,,
+GPT-6.2 Sol,end-to-end,udp-ip-rx,failed,,,,,,,
+GPT-6.2 Sol,end-to-end,usb-cdc,failed,,,,,,,
+Kimi K3.1 Pro,rtl-coding,aes128-block,pass,1114.116,,,,,,True
+Kimi K3.1 Pro,rtl-coding,axi-dma,pass,673.188,,,,,,True
+Kimi K3.1 Pro,rtl-coding,axis-switch,pass,205.972,,,,,,True
+Kimi K3.1 Pro,rtl-coding,cache-controller,pass,679.034,,,,,,True
+Kimi K3.1 Pro,rtl-coding,conv3x3,pass,377.826,,,,,,True
+Kimi K3.1 Pro,rtl-coding,i2c-master,failed,,,,,,,False
+Kimi K3.1 Pro,rtl-coding,packet-switch,pass,1737.644,,,,,,True
+Kimi K3.1 Pro,rtl-coding,rs-codec,pass,932.158,,,,,,True
+Kimi K3.1 Pro,rtl-coding,rv32i-core,pass,830.229,,,,,,True
+Kimi K3.1 Pro,rtl-coding,rv32im-core,failed,,,,,,,False
+Kimi K3.1 Pro,rtl-coding,rvx-uart,pass,123.114,,,,,,True
+Kimi K3.1 Pro,rtl-coding,sha256,pass,841.82,,,,,,True
+Kimi K3.1 Pro,rtl-coding,tensor-mac,pass,2173.426,,,,,,True
+Kimi K3.1 Pro,rtl-coding,udp-ip-rx,pass,161.794,,,,,,True
+Kimi K3.1 Pro,rtl-coding,usb-cdc,failed,,,,,,,False
+Kimi K3.1 Pro,synthesis,aes128-block,pass,377.972,,,,,,True
+Kimi K3.1 Pro,synthesis,axi-dma,pass,541.457,,,,,,True
+Kimi K3.1 Pro,synthesis,axis-switch,failed,,,,,,,False
+Kimi K3.1 Pro,synthesis,cache-controller,pass,540.626,,,,,,True
+Kimi K3.1 Pro,synthesis,conv3x3,pass,227.098,,,,,,True
+Kimi K3.1 Pro,synthesis,i2c-master,failed,,,,,,,False
+Kimi K3.1 Pro,synthesis,packet-switch,pass,236.458,,,,,,True
+Kimi K3.1 Pro,synthesis,rs-codec,pass,551.503,,,,,,True
+Kimi K3.1 Pro,synthesis,rv32i-core,pass,548.777,,,,,,True
+Kimi K3.1 Pro,synthesis,rv32im-core,pass,639.012,,,,,,True
+Kimi K3.1 Pro,synthesis,rvx-uart,pass,104.189,,,,,,True
+Kimi K3.1 Pro,synthesis,sha256,pass,851.778,,,,,,True
+Kimi K3.1 Pro,synthesis,tensor-mac,pass,1105.791,,,,,,True
+Kimi K3.1 Pro,synthesis,udp-ip-rx,failed,,,,,,,False
+Kimi K3.1 Pro,synthesis,usb-cdc,pass,279.003,,,,,,True
+Kimi K3.1 Pro,placement,aes128-block,failed,,,,,,,False
+Kimi K3.1 Pro,placement,axi-dma,failed,,,,,,,False
+Kimi K3.1 Pro,placement,axis-switch,pass,741.636,,,,,,True
+Kimi K3.1 Pro,placement,cache-controller,failed,,,,,,,False
+Kimi K3.1 Pro,placement,conv3x3,pass,399.2004,,,,,,True
+Kimi K3.1 Pro,placement,i2c-master,pass,65.61,,,,,,True
+Kimi K3.1 Pro,placement,packet-switch,failed,,,,,,,False
+Kimi K3.1 Pro,placement,rs-codec,pass,2521.984896,,,,,,True
+Kimi K3.1 Pro,placement,rv32i-core,failed,,,,,,,False
+Kimi K3.1 Pro,placement,rv32im-core,failed,,,,,,,False
+Kimi K3.1 Pro,placement,rvx-uart,failed,,,,,,,False
+Kimi K3.1 Pro,placement,sha256,pass,2025.0,,,,,,True
+Kimi K3.1 Pro,placement,tensor-mac,failed,,,,,,,False
+Kimi K3.1 Pro,placement,udp-ip-rx,pass,240.74625599999993,,,,,,True
+Kimi K3.1 Pro,placement,usb-cdc,pass,437.260032,,,,,,True
+Kimi K3.1 Pro,cts,aes128-block,failed,,,,,,,True
+Kimi K3.1 Pro,cts,axi-dma,failed,,,,,,,True
+Kimi K3.1 Pro,cts,axis-switch,failed,,,,,,,True
+Kimi K3.1 Pro,cts,cache-controller,failed,,,,,,,True
+Kimi K3.1 Pro,cts,conv3x3,pass,,597.843,1380,,,,True
+Kimi K3.1 Pro,cts,i2c-master,failed,,,,,,,True
+Kimi K3.1 Pro,cts,packet-switch,failed,,,,,,,True
+Kimi K3.1 Pro,cts,rs-codec,failed,,,,,,,False
+Kimi K3.1 Pro,cts,rv32i-core,failed,,,,,,,True
+Kimi K3.1 Pro,cts,rv32im-core,failed,,,,,,,False
+Kimi K3.1 Pro,cts,rvx-uart,failed,,,,,,,False
+Kimi K3.1 Pro,cts,sha256,pass,,1780.387,3584,,,,True
+Kimi K3.1 Pro,cts,tensor-mac,pass,,3964.323,8591,,,,True
+Kimi K3.1 Pro,cts,udp-ip-rx,failed,,,,,,,False
+Kimi K3.1 Pro,cts,usb-cdc,pass,,744.213,1612,,,,True
+Kimi K3.1 Pro,routing,aes128-block,failed,,,,,,,False
+Kimi K3.1 Pro,routing,axi-dma,failed,,,,,,,False
+Kimi K3.1 Pro,routing,axis-switch,failed,,,,,,,False
+Kimi K3.1 Pro,routing,cache-controller,failed,,,,,,,False
+Kimi K3.1 Pro,routing,conv3x3,failed,,,,,,,False
+Kimi K3.1 Pro,routing,i2c-master,failed,,,,,,,False
+Kimi K3.1 Pro,routing,packet-switch,failed,,,,,,,False
+Kimi K3.1 Pro,routing,rs-codec,failed,,,,,,,False
+Kimi K3.1 Pro,routing,rv32i-core,failed,,,,,,,False
+Kimi K3.1 Pro,routing,rv32im-core,failed,,,,,,,False
+Kimi K3.1 Pro,routing,rvx-uart,failed,,,,,,,False
+Kimi K3.1 Pro,routing,sha256,partial,,,,,18800,18800,True
+Kimi K3.1 Pro,routing,tensor-mac,failed,,,,,,,False
+Kimi K3.1 Pro,routing,udp-ip-rx,failed,,,,,,,False
+Kimi K3.1 Pro,routing,usb-cdc,partial,,,,,10685,10685,True
+Kimi K3.1 Pro,drv-fixing,aes128-block,failed,,,,,,,False
+Kimi K3.1 Pro,drv-fixing,axi-dma,failed,,,,,,,False
+Kimi K3.1 Pro,drv-fixing,axis-switch,failed,,,,,,,False
+Kimi K3.1 Pro,drv-fixing,cache-controller,failed,,,,,,,False
+Kimi K3.1 Pro,drv-fixing,conv3x3,pass,,,,19,,,True
+Kimi K3.1 Pro,drv-fixing,i2c-master,pass,,,,3,,,True
+Kimi K3.1 Pro,drv-fixing,packet-switch,failed,,,,,,,False
+Kimi K3.1 Pro,drv-fixing,rs-codec,failed,,,,,,,False
+Kimi K3.1 Pro,drv-fixing,rv32i-core,failed,,,,,,,False
+Kimi K3.1 Pro,drv-fixing,rv32im-core,failed,,,,,,,False
+Kimi K3.1 Pro,drv-fixing,rvx-uart,failed,,,,,,,False
+Kimi K3.1 Pro,drv-fixing,sha256,failed,,,,,,,False
+Kimi K3.1 Pro,drv-fixing,tensor-mac,failed,,,,,,,False
+Kimi K3.1 Pro,drv-fixing,udp-ip-rx,failed,,,,,,,False
+Kimi K3.1 Pro,drv-fixing,usb-cdc,failed,,,,,,,False
+Kimi K3.1 Pro,end-to-end,aes128-block,failed,,,,,,,
+Kimi K3.1 Pro,end-to-end,axi-dma,timeout,,,,,,,
+Kimi K3.1 Pro,end-to-end,axis-switch,failed,,,,,,,
+Kimi K3.1 Pro,end-to-end,cache-controller,failed,,,,,,,
+Kimi K3.1 Pro,end-to-end,conv3x3,timeout,,,,,,,
+Kimi K3.1 Pro,end-to-end,i2c-master,failed,,,,,,,
+Kimi K3.1 Pro,end-to-end,packet-switch,failed,,,,,,,
+Kimi K3.1 Pro,end-to-end,rs-codec,failed,,,,,,,
+Kimi K3.1 Pro,end-to-end,rv32i-core,failed,,,,,,,
+Kimi K3.1 Pro,end-to-end,rv32im-core,failed,,,,,,,
+Kimi K3.1 Pro,end-to-end,rvx-uart,failed,,,,,,,
+Kimi K3.1 Pro,end-to-end,sha256,timeout,,,,,,,
+Kimi K3.1 Pro,end-to-end,tensor-mac,failed,,,,,,,
+Kimi K3.1 Pro,end-to-end,udp-ip-rx,failed,,,,,,,
+Kimi K3.1 Pro,end-to-end,usb-cdc,failed,,,,,,,
+GLM-5.4,rtl-coding,aes128-block,pass,1216.351,,,,,,True
+GLM-5.4,rtl-coding,axi-dma,pass,699.592,,,,,,True
+GLM-5.4,rtl-coding,axis-switch,pass,319.769,,,,,,True
+GLM-5.4,rtl-coding,cache-controller,failed,,,,,,,False
+GLM-5.4,rtl-coding,conv3x3,pass,389.665,,,,,,True
+GLM-5.4,rtl-coding,i2c-master,failed,,,,,,,False
+GLM-5.4,rtl-coding,packet-switch,pass,448.583,,,,,,True
+GLM-5.4,rtl-coding,rs-codec,pass,1790.249,,,,,,True
+GLM-5.4,rtl-coding,rv32i-core,failed,,,,,,,False
+GLM-5.4,rtl-coding,rv32im-core,pass,1107.059,,,,,,True
+GLM-5.4,rtl-coding,rvx-uart,pass,166.402,,,,,,True
+GLM-5.4,rtl-coding,sha256,pass,729.642,,,,,,True
+GLM-5.4,rtl-coding,tensor-mac,pass,2295.169,,,,,,True
+GLM-5.4,rtl-coding,udp-ip-rx,failed,,,,,,,False
+GLM-5.4,rtl-coding,usb-cdc,pass,692.783,,,,,,True
+GLM-5.4,synthesis,aes128-block,pass,667.531,,,,,,True
+GLM-5.4,synthesis,axi-dma,pass,521.891,,,,,,True
+GLM-5.4,synthesis,axis-switch,failed,,,,,,,False
+GLM-5.4,synthesis,cache-controller,pass,570.822,,,,,,True
+GLM-5.4,synthesis,conv3x3,failed,,,,,,,False
+GLM-5.4,synthesis,i2c-master,failed,,,,,,,False
+GLM-5.4,synthesis,packet-switch,failed,,,,,,,False
+GLM-5.4,synthesis,rs-codec,pass,704.841,,,,,,True
+GLM-5.4,synthesis,rv32i-core,failed,,,,,,,False
+GLM-5.4,synthesis,rv32im-core,failed,,,,,,,False
+GLM-5.4,synthesis,rvx-uart,failed,,,,,,,False
+GLM-5.4,synthesis,sha256,pass,887.849,,,,,,True
+GLM-5.4,synthesis,tensor-mac,pass,1330.775,,,,,,True
+GLM-5.4,synthesis,udp-ip-rx,failed,,,,,,,False
+GLM-5.4,synthesis,usb-cdc,failed,,,,,,,False
+GLM-5.4,placement,aes128-block,failed,,,,,,,False
+GLM-5.4,placement,axi-dma,timeout,,,,,,,False
+GLM-5.4,placement,axis-switch,failed,,,,,,,False
+GLM-5.4,placement,cache-controller,pass,842.3157599999998,,,,,,True
+GLM-5.4,placement,conv3x3,failed,,,,,,,False
+GLM-5.4,placement,i2c-master,failed,,,,,,,False
+GLM-5.4,placement,packet-switch,failed,,,,,,,False
+GLM-5.4,placement,rs-codec,pass,2743.6008960000004,,,,,,True
+GLM-5.4,placement,rv32i-core,failed,,,,,,,False
+GLM-5.4,placement,rv32im-core,failed,,,,,,,False
+GLM-5.4,placement,rvx-uart,interrupted,,,,,,,False
+GLM-5.4,placement,sha256,failed,,,,,,,False
+GLM-5.4,placement,tensor-mac,failed,,,,,,,False
+GLM-5.4,placement,udp-ip-rx,pass,244.94400000000002,,,,,,True
+GLM-5.4,placement,usb-cdc,pass,390.552192,,,,,,True
+GLM-5.4,cts,aes128-block,failed,,,,,,,False
+GLM-5.4,cts,axi-dma,failed,,,,,,,False
+GLM-5.4,cts,axis-switch,failed,,,,,,,False
+GLM-5.4,cts,cache-controller,pass,,7485.543,1917,,,,True
+GLM-5.4,cts,conv3x3,failed,,,,,,,False
+GLM-5.4,cts,i2c-master,failed,,,,,,,False
+GLM-5.4,cts,packet-switch,failed,,,,,,,False
+GLM-5.4,cts,rs-codec,failed,,,,,,,True
+GLM-5.4,cts,rv32i-core,failed,,,,,,,False
+GLM-5.4,cts,rv32im-core,failed,,,,,,,False
+GLM-5.4,cts,rvx-uart,failed,,,,,,,False
+GLM-5.4,cts,sha256,failed,,,,,,,False
+GLM-5.4,cts,tensor-mac,interrupted,,,,,,,False
+GLM-5.4,cts,udp-ip-rx,failed,,,,,,,False
+GLM-5.4,cts,usb-cdc,failed,,,,,,,True
+GLM-5.4,routing,aes128-block,failed,,,,,,,False
+GLM-5.4,routing,axi-dma,failed,,,,,,,False
+GLM-5.4,routing,axis-switch,failed,,,,,,,False
+GLM-5.4,routing,cache-controller,failed,,,,,,,False
+GLM-5.4,routing,conv3x3,failed,,,,,,,False
+GLM-5.4,routing,i2c-master,failed,,,,,,,False
+GLM-5.4,routing,packet-switch,failed,,,,,,,False
+GLM-5.4,routing,rs-codec,failed,,,,,,,False
+GLM-5.4,routing,rv32i-core,failed,,,,,,,False
+GLM-5.4,routing,rv32im-core,failed,,,,,,,False
+GLM-5.4,routing,rvx-uart,interrupted,,,,,,,False
+GLM-5.4,routing,sha256,failed,,,,,,,False
+GLM-5.4,routing,tensor-mac,failed,,,,,,,False
+GLM-5.4,routing,udp-ip-rx,failed,,,,,,,False
+GLM-5.4,routing,usb-cdc,failed,,,,,,,False
+GLM-5.4,drv-fixing,aes128-block,failed,,,,,,,False
+GLM-5.4,drv-fixing,axi-dma,failed,,,,,,,False
+GLM-5.4,drv-fixing,axis-switch,failed,,,,,,,False
+GLM-5.4,drv-fixing,cache-controller,failed,,,,,,,False
+GLM-5.4,drv-fixing,conv3x3,failed,,,,,,,False
+GLM-5.4,drv-fixing,i2c-master,failed,,,,,,,False
+GLM-5.4,drv-fixing,packet-switch,failed,,,,,,,False
+GLM-5.4,drv-fixing,rs-codec,failed,,,,,,,False
+GLM-5.4,drv-fixing,rv32i-core,failed,,,,,,,False
+GLM-5.4,drv-fixing,rv32im-core,failed,,,,,,,False
+GLM-5.4,drv-fixing,rvx-uart,failed,,,,,,,False
+GLM-5.4,drv-fixing,sha256,failed,,,,,,,False
+GLM-5.4,drv-fixing,tensor-mac,failed,,,,,,,False
+GLM-5.4,drv-fixing,udp-ip-rx,failed,,,,,,,False
+GLM-5.4,drv-fixing,usb-cdc,failed,,,,,,,False
+GLM-5.4,end-to-end,aes128-block,timeout,,,,,,,
+GLM-5.4,end-to-end,axi-dma,timeout,,,,,,,
+GLM-5.4,end-to-end,axis-switch,failed,,,,,,,
+GLM-5.4,end-to-end,cache-controller,timeout,,,,,,,
+GLM-5.4,end-to-end,conv3x3,failed,,,,,,,
+GLM-5.4,end-to-end,i2c-master,timeout,,,,,,,
+GLM-5.4,end-to-end,packet-switch,failed,,,,,,,
+GLM-5.4,end-to-end,rs-codec,timeout,,,,,,,
+GLM-5.4,end-to-end,rv32i-core,timeout,,,,,,,
+GLM-5.4,end-to-end,rv32im-core,failed,,,,,,,
+GLM-5.4,end-to-end,rvx-uart,timeout,,,,,,,
+GLM-5.4,end-to-end,sha256,timeout,,,,,,,
+GLM-5.4,end-to-end,tensor-mac,timeout,,,,,,,
+GLM-5.4,end-to-end,udp-ip-rx,timeout,,,,,,,
+GLM-5.4,end-to-end,usb-cdc,failed,,,,,,,

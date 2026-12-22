@@ -55,6 +55,7 @@ git clone https://github.com/hahnyuan/MetaEDA-Bench.git
 cd MetaEDA-Bench
 python3 metaeda.py list --design rv32im-core
 python3 score.py
+python3 score.py data/additional-trials.csv
 ```
 
 ## <img src="assets/icons/circuit.svg" width="24" alt=""> Choose a task
@@ -71,30 +72,35 @@ To run a design check, follow the [ASAP7, Docker and EDA setup guide](tools/). T
 
 ## <img src="assets/icons/results.svg" width="24" alt=""> Benchmark results
 
-| System | Score | Stages | Full flow |
+| System | MetaEDA Score | Standalone | End-to-end |
 |:--|--:|--:|--:|
-| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/openai-dark.svg"><img src="assets/icons/openai.svg" width="20" height="20" alt=""></picture> GPT-6.3 Astra | **127.0** | 79/90 | 15/15 |
-| <img src="assets/icons/deepseek-color.svg" width="20" height="20" alt=""> DeepSeek Flash | **56.1** | 55/90 | 7/15 |
-| <img src="assets/icons/minimax-color.svg" width="20" height="20" alt=""> MiniMax M4 | **32.0** | 33/90 | 0/15 |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/openai-dark.svg"><img src="assets/icons/openai.svg" width="20" height="20" alt=""></picture> GPT-6.3 Astra | **127.02** | 79/90 | 15/15 |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/openai-dark.svg"><img src="assets/icons/openai.svg" width="20" height="20" alt=""></picture> GPT-6.2 Sol | **110.45** | 80/90 | 7/15 |
+| <img src="assets/icons/deepseek-color.svg" width="20" height="20" alt=""> DeepSeek Flash | **56.08** | 55/90 | 7/15 |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/kimi-dark.svg"><img src="assets/icons/kimi-color.svg" width="20" height="20" alt=""></picture> Kimi K3.1 Pro | **36.36** | 37/90 | 0/15 |
+| <img src="assets/icons/minimax-color.svg" width="20" height="20" alt=""> MiniMax M4 | **31.98** | 33/90 | 0/15 |
+| <img src="assets/icons/zhipu-color.svg" width="20" height="20" alt=""> GLM-5.4 | **19.03** | 22/90 | 0/15 |
 
-Counts are **strict passes** across the 90 standalone tasks and 15 end-to-end designs. Eight more DeepSeek routes earned partial credit. The score also rewards efficient use of area, wiring and vias. **100 is the reference, not a ceiling.**
+Counts are **strict passes**. The score also rewards efficient use of area, wire length and vias, and gives partial credit for eligible routes. **100 is the reference, not a ceiling.**
 
-DeepSeek Flash denotes DeepSeek-V4.1-Flash-1214. Read the [scoring rules](data/) or run `python3 -m tools.results` to inspect the [315 trials](data/trials.csv). Count `strict_pass=True` by system and task scope to reproduce the pass counts.
+The [live leaderboard](https://metaeda-bench.com/#home/board) ranks systems once all 105 tasks have been verified. See [ongoing evaluations and individual results](https://metaeda-bench.com/#tasks).
 
 <details>
 <summary><strong>See all seven component scores</strong></summary>
 
-| Task | GPT | DeepSeek | M4 |
-|:--|--:|--:|--:|
-| RTL | 130.9 | 80.0 | 53.7 |
-| Netlist | 201.1 | 117.1 | 71.9 |
-| Placement | 160.7 | 140.3 | 81.9 |
-| Clock tree | 66.6 | 44.9 | 21.1 |
-| Routing | 64.2 | 1.7 | 0.0 |
-| Repair | 131.7 | 43.5 | 19.9 |
-| End-to-end | 170.5 | 13.6 | 0.0 |
+| Task | GPT-6.3 Astra | GPT-6.2 Sol | DeepSeek Flash | Kimi K3.1 Pro | MiniMax M4 | GLM-5.4 |
+|:--|--:|--:|--:|--:|--:|--:|
+| RTL | 130.88 | 109.53 | 80.00 | 78.67 | 53.66 | 68.40 |
+| Netlist | 201.10 | 216.78 | 117.12 | 140.34 | 71.85 | 49.75 |
+| Placement | 160.73 | 205.91 | 140.26 | 55.14 | 81.94 | 30.15 |
+| Clock tree | 66.62 | 66.73 | 44.91 | 16.26 | 21.10 | 3.13 |
+| Routing | 64.18 | 80.86 | 1.69 | 0.35 | 0.00 | 0.00 |
+| Repair | 131.71 | 131.47 | 43.50 | 12.79 | 19.86 | 0.00 |
+| End-to-end | 170.51 | 28.99 | 13.62 | 0.00 | 0.00 | 0.00 |
 
 </details>
+
+DeepSeek Flash denotes DeepSeek-V4.1-Flash-1214. The [paper trials](data/trials.csv) and [additional trials](data/additional-trials.csv) each cover three systems. See the [evaluation settings and scoring rules](data/) for timing and budget differences.
 
 ## <img src="assets/icons/cite.svg" width="24" alt=""> Citation and license
 
