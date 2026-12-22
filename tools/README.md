@@ -6,7 +6,7 @@ Use Python 3.10+ from the repository root. The [task files](../tasks/) are alrea
 
 ## 1. Install the library once
 
-Download [metaeda-asap7.tar.gz](https://github.com/hahnyuan/MetaEDA-Bench/releases/download/v1.1.0/metaeda-asap7.tar.gz) while signed in to GitHub. Pass its path to the installer. If the asset is publicly accessible, omit the path to download it automatically. An existing v1.0.0 installation in `.metaeda/` also works.
+Run `python3 metaeda.py fetch` to download and verify the [ASAP7 bundle](https://github.com/hahnyuan/MetaEDA-Bench/releases/download/v1.0/metaeda-asap7.tar.gz). If you downloaded the archive manually, pass its path instead:
 
 ```bash
 python3 metaeda.py fetch ~/Downloads/metaeda-asap7.tar.gz

@@ -12,7 +12,7 @@
   <a href="https://metaeda-bench.com/"><img src="assets/icons/site.svg" height="36" alt="Website"></a>
   <a href="https://metaeda-bench.com/files/metaeda-bench.pdf?v=24r1"><img src="assets/icons/paper.svg" height="36" alt="Paper"></a>
   <a href="https://metaeda-bench.com/#layouts"><img src="assets/icons/layouts.svg" height="36" alt="Layouts"></a>
-  <a href="https://github.com/hahnyuan/MetaEDA-Bench/releases/tag/v1.1.0"><img src="assets/icons/release.svg" height="36" alt="v1.1.0"></a>
+  <a href="https://github.com/hahnyuan/MetaEDA-Bench/releases/tag/v1.0"><img src="assets/icons/release.svg" height="36" alt="v1.0"></a>
 </p>
 
 **MetaEDA-Bench** tests whether AI agents can write their own chip design tools. On each of **15 circuits**, agents solve six tasks with fixed inputs and one **end-to-end** challenge, from specification to routed layout. Commercial EDA tools check the results.

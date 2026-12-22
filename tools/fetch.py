@@ -10,7 +10,7 @@ import urllib.request
 
 from .workspace import ROOT, SUITE
 
-URL = "https://github.com/hahnyuan/MetaEDA-Bench/releases/download/v1.1.0/metaeda-asap7.tar.gz"
+URL = "https://github.com/hahnyuan/MetaEDA-Bench/releases/download/v1.0/metaeda-asap7.tar.gz"
 DIGEST = "eaa6abd529c4e335f52fb93185c48986718dd46e3d8e11579ed78fa0145977f8"
 
 
@@ -29,7 +29,7 @@ def fetch(archive=None):
                 if error.code not in (401, 403, 404):
                     raise
                 raise ValueError(
-                    "Download metaeda-asap7.tar.gz from the v1.1.0 release while signed in, "
+                    "Download metaeda-asap7.tar.gz from the v1.0 release while signed in, "
                     "then run: python3 metaeda.py fetch /path/to/metaeda-asap7.tar.gz"
                 ) from error
         with archive.open("rb") as stream:

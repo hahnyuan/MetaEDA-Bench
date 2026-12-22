@@ -53,6 +53,6 @@ The overall score is **100 × (geometric mean of 1 + q across all 105 tasks − 
 
 Use `python3 score.py my_trials.csv` with the [same columns](trials.csv) and one row per system, stage and design. Supply `pass`, `partial`, `failed`, `timeout` or `interrupted` as the status. Report area in µm² and length in µm. Leave unused cost fields blank. You can omit the entire `hard_pass` column. If you include it, use `True` or `False` for every standalone task. A blank end-to-end value means no separate hard-check result was recorded. The scorer takes adjudicated outcomes and measured costs as inputs. It does not infer them from a local check.
 
-## AXI DMA correction
+## AXI DMA boundary check
 
-The updated manuscript supersedes the [initial release](https://github.com/hahnyuan/MetaEDA-Bench/releases/tag/v1.0.0) for one trial. DeepSeek’s standalone AXI DMA RTL passed the original tests but produced incorrect final-beat metadata on legal reads of 65,533–65,535 bytes. Its task quality is now zero. This changes its RTL component from 93.9 to 80.0 and overall score from 57.7 to 56.1. The other 314 trial outcomes are unchanged.
+DeepSeek’s standalone AXI DMA RTL produced incorrect final-beat metadata on legal reads of 65,533–65,535 bytes. The trial scores zero.
