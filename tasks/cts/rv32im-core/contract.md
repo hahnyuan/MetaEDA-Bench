@@ -13,7 +13,7 @@ SS setup/FF hold 非负、TNS=0、时钟 transition 满足库约束。硬门槛�
 入口以固定时钟接收端数、最终以输入全部普通信号端点数归一化：S=1/(1+1000*DRC/N/100)，总分 sqrt(S入口*S最终)。
 原生导入后检查结构，允许无害 dangling wire；导入 ERROR 和丢线提示仅作诊断反馈，按实际导入结果验收，工具执行失败仍失败。有效提交 status=pass，drc_clean 单独标记是否清零。
 
-信号 M2–M7、供电至 M8，ASAP7 7p5t_28；固定 Genus/Innovus 23.14 环境。
+信号 M2–M7，供电最高 M8；固定使用 ASAP7 7p5t_28 PDK。建议使用 Genus 和 Innovus 23.14 复现实验，也可使用其他兼容版本。
 禁止调用现成商业或开源 CTS、布局、布线、ECO 引擎；允许自写算法及使用固定检查入口。
 
 使用 ./check.sh 获得反馈，独立终验追加保留场景。

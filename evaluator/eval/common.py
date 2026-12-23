@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import signal
 import subprocess
@@ -22,6 +23,16 @@ class EvaluationError(Exception):
 
 def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def tool_version(report):
+    """Record the Cadence build when available; it is not an acceptance criterion."""
+    with Path(report).open(errors="replace") as stream:
+        for line in stream:
+            match = re.search(r"(?:Genus\(TM\) Synthesis Solution|Version:)\s*v?([0-9][\w.-]+)", line)
+            if match:
+                return match[1]
+    return None
 
 
 def write_json(path, value):

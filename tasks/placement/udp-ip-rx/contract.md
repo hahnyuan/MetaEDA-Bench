@@ -5,7 +5,7 @@
 提交单个标准 DEF（完整 COMPONENTS/PINS/NETS/SPECIALNETS）。环境从 DEF 生成网表，
 恢复冻结的 SS/FF 约束，检查功能、时序、DRC、连通性和允许的修改范围。
 全部要求：合法布局、无开短路、功能测试通过、SS setup/FF hold slack 非负、TNS=0、几何 DRC=0。
-信号 M2–M7，供电最高 M8；工艺 ASAP7 7p5t_28，固定 PDK 和工具版本。
+信号 M2–M7，供电最高 M8；固定使用 ASAP7 7p5t_28 PDK。建议使用 Genus 和 Innovus 23.14 复现实验，也可使用其他兼容版本。
 
 接口与功能要求见下文。
 

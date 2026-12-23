@@ -64,10 +64,6 @@ def stage(out, name, *, timeout=7200):
                  '-files', out/'scripts'/f'{name}.tcl', '-log', work/part],
                 work/f'{part}-console.log', timeout, cwd=out,
                 env={'PNR_CONFIG': out/'config.tcl', 'PNR_ROOT': ROOT, 'ROUTE_PASS': part})
-        version = re.search(r'Version:\s*v?([0-9][\w.-]+)', (work/f'{part}-console.log').read_text())[1]
-        expected = '23.14-s090_1' if binary == 'genus' else '23.14-s088_1'
-        if version != expected:
-            raise ValueError(f'{binary}: require {expected}, received {version}')
     marker = work/'complete'
     if not marker.is_file():
         raise RuntimeError(f'{name} did not export its completion marker; see {work}')

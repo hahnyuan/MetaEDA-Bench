@@ -9,7 +9,7 @@ import shutil
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import EvaluationError, ROOT, digest, load_config, new_run, write_json
+from common import EvaluationError, ROOT, digest, load_config, new_run, tool_version, write_json
 from generators import TASKS
 import generators
 from genus.analyze import run_analysis
@@ -89,14 +89,7 @@ def evaluate(task_name, candidate, output=None, *, reference=False, verification
         if analysis['metrics']['worst_slack'] < 0:
             raise ValueError('Submitted netlist violates the setup timing budget')
         summary['setup_budget'] = 'pass'
-        import re
-        log = (out/'analysis/reports/area.rpt').read_text()
-        version = re.search(r'Genus\(TM\) Synthesis Solution\s+(\S+)', log)
-        if not version:
-            raise ValueError('Cannot identify Genus version')
-        summary['genus_version'] = version[1]
-        if not reference and summary['genus_version'] != baseline['genus_version']:
-            raise ValueError('Genus version differs from the validated reference')
+        summary['genus_version'] = tool_version(out/'analysis/reports/area.rpt')
         area = analysis['metrics']['area']
         summary['area'] = area
         summary['score'] = score(area, area if reference else baseline['area'])

@@ -1,13 +1,12 @@
 """Evaluate an independently produced standard DEF against a frozen task."""
 import argparse
 import json
-import re
 from pathlib import Path
 import shutil
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common import ROOT, EvaluationError, digest, load_config, new_run, write_json
+from common import ROOT, EvaluationError, digest, load_config, new_run, tool_version, write_json
 from physical.def_file import Def, physical_invariants, routing_layers, placement_pins, power_routes
 from physical.eco import check_eco
 from physical.metrics import read_metrics, placement_legal
@@ -175,10 +174,8 @@ def evaluate(task, candidate=None, *, reference=False, output=None, **verificati
             environment.stage(out, 'analyze')
             physical = out/'analyze'
             netlist = physical/'analyze.v'
-        log = (physical/('opt-console.log' if kind in ('placement', 'cts') else 'analyze-console.log')).read_text()
-        result['innovus_version'] = re.search(r'Version:\s*v([0-9][\w.-]+)', log)[1]
-        if result['innovus_version'] != '23.14-s088_1':
-            raise ValueError('Physical benchmarks require Innovus 23.14-s088_1')
+        log = 'opt-console.log' if kind in ('placement', 'cts') else 'analyze-console.log'
+        result['innovus_version'] = tool_version(physical/log)
         result['simulation'] = simulate(task, netlist, out, **verification)
         result['metrics'] = read_metrics(physical, continuous=continuous)
         if not result['metrics']['pass_physical']:

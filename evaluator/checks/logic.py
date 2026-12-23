@@ -1,6 +1,6 @@
 from pathlib import Path
 import uuid,hashlib,json,re,shutil,os,math
-from common import digest,load_config,EvaluationError
+from common import digest,load_config,EvaluationError,tool_version
 from pdk_config import load_pdk
 from genus.run import run_synthesis
 from genus.analyze import run_analysis
@@ -53,8 +53,7 @@ def run(meta,source,task,result,D):
             if p.exists():shutil.copy2(p,D/(str(level)+'-'+p.name))
         m=syn['metrics']
         assert m['time_unit']=='ps' and m['worst_slack']!=None
-        ver=re.search(r'Genus\(TM\) Synthesis Solution\s+(\S+)',(out/'reports/area.rpt').read_text())[1]
-        assert ver=='23.14-s090_1',ver
+        ver=tool_version(out/'reports/area.rpt')
         row=dict(level=level,period_ns=period,sdc_sha=digest(sdc),version=ver,metrics=m,setup_pass=m['worst_slack']>=0)
         if rtl:
             mapped=out/'outputs/mapped.v';row['mapped_sha']=digest(mapped)

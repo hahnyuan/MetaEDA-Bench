@@ -17,13 +17,15 @@ The installer verifies the archive before unpacking it. The tests exercise all 1
 
 ## 2. Prepare the evaluator
 
-Public checks require Docker on Linux and your own licensed x86-64 image. It must accept `python3` commands under the host UID and GID, with Python 3.10+ and the following executables on its `PATH`. Use the listed versions: the evaluator checks Cadence builds against the frozen reference environment.
+Public checks require Docker on Linux and your own licensed x86-64 image. It must accept `python3` commands under the host UID and GID, with Python 3.10+ and the following executables on its `PATH`.
 
-| Software | Invocation | Role |
-|:--|:--|:--|
-| Siemens QuestaSim 2024.2 | `vlib`, `vlog -sv`, `vsim -c` | Functional simulation of RTL, gates and layout readback |
-| Cadence Genus 23.14-s090_1 | `genus -no_gui -batch -files …` | RTL synthesis and analysis of submitted gates without remapping |
-| Cadence Innovus 23.14-s088_1 | `innovus -no_gui -batch -abort_on_error -files …` | Physical implementation, extraction, connectivity, timing and design rule checks |
+We recommend the versions used in the paper for reproducibility. You can use other compatible versions, but timing, area and routing results may differ.
+
+| Software | Recommended version | Invocation | Role |
+|:--|:--|:--|:--|
+| Siemens QuestaSim | 2024.2 | `vlib`, `vlog -sv`, `vsim -c` | Functional simulation of RTL, gates and layout readback |
+| Cadence Genus | 23.14-s090_1 | `genus -no_gui -batch -files …` | RTL synthesis and analysis of submitted gates without remapping |
+| Cadence Innovus | 23.14-s088_1 | `innovus -no_gui -batch -abort_on_error -files …` | Physical implementation, extraction, connectivity, timing and design rule checks |
 
 Set the license variables your installation requires. The launcher forwards `CDS_LIC_FILE`, `MGLS_LICENSE_FILE` and `SALT_LICENSE_SERVER` when set. The diagnostic checks executable discovery only; it does not verify versions or check out licenses.
 
