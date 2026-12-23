@@ -106,13 +106,19 @@ DeepSeek Flash denotes DeepSeek-V4.1-Flash-1214. The 840 results comprise [315 p
 
 ## <img src="assets/icons/cite.svg" width="24" alt=""> Citation and license
 
+[arXiv:2612.35130](https://arxiv.org/abs/2612.35130)
+
 ```bibtex
 @misc{ren2026metaeda,
-  title  = {{MetaEDA-Bench}: Can {AI} Agents Build the Tools That Design Chips?},
-  author = {Ren, Yi and Yuan, Zhihang and Xue, Chenhao and Hua, Shenglu and
-            Wu, Bingzhe and Xie, Yuan and Lin, Yibo and Sun, Guangyu},
-  year   = {2026},
-  url    = {https://metaeda-bench.com/}
+  title = {{MetaEDA-Bench}: Can {AI} Agents Build the Tools That Design Chips?},
+  author = {Ren, Yi and Yuan, Zhihang and Xue, Chenhao and
+            Hua, Shenglu and Wu, Bingzhe and Wang, Runsheng and
+            Xie, Yuan and Lin, Yibo and Sun, Guangyu},
+  year = {2026},
+  eprint = {2612.35130},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.AI},
+  url = {https://arxiv.org/abs/2612.35130}
 }
 ```
 
