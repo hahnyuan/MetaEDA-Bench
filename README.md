@@ -78,29 +78,31 @@ To run a design check, follow the [ASAP7, Docker and EDA setup guide](tools/). T
 | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/openai-dark.svg"><img src="assets/icons/openai.svg" width="20" height="20" alt=""></picture> GPT-6.2 Sol | **110.45** | 80/90 | 7/15 |
 | <img src="assets/icons/deepseek-color.svg" width="20" height="20" alt=""> DeepSeek Flash | **56.08** | 55/90 | 7/15 |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/kimi-dark.svg"><img src="assets/icons/kimi-color.svg" width="20" height="20" alt=""></picture> Kimi K3.1 Pro | **36.36** | 37/90 | 0/15 |
+| <img src="assets/icons/qwen-color.svg" width="20" height="20" alt=""> Qwen4-Max | **33.52** | 36/90 | 0/15 |
 | <img src="assets/icons/minimax-color.svg" width="20" height="20" alt=""> MiniMax M4 | **31.98** | 33/90 | 0/15 |
+| <img src="assets/icons/hunyuan-color.svg" width="20" height="20" alt=""> HY4 | **24.08** | 27/90 | 0/15 |
 | <img src="assets/icons/zhipu-color.svg" width="20" height="20" alt=""> GLM-5.4 | **19.03** | 22/90 | 0/15 |
 
 Counts are **strict passes**. The score also rewards efficient use of area, wire length and vias, and gives partial credit for eligible routes. **100 is the reference, not a ceiling.**
 
-The [live leaderboard](https://metaeda-bench.com/#home/board) ranks systems once all 105 tasks have been verified. See [ongoing evaluations and individual results](https://metaeda-bench.com/#tasks).
+The [live leaderboard](https://metaeda-bench.com/#home/board) ranks systems once all 105 tasks have been verified. See [individual task results](https://metaeda-bench.com/#tasks).
 
 <details>
 <summary><strong>See all seven component scores</strong></summary>
 
-| Task | GPT-6.3 Astra | GPT-6.2 Sol | DeepSeek Flash | Kimi K3.1 Pro | MiniMax M4 | GLM-5.4 |
-|:--|--:|--:|--:|--:|--:|--:|
-| RTL | 130.88 | 109.53 | 80.00 | 78.67 | 53.66 | 68.40 |
-| Netlist | 201.10 | 216.78 | 117.12 | 140.34 | 71.85 | 49.75 |
-| Placement | 160.73 | 205.91 | 140.26 | 55.14 | 81.94 | 30.15 |
-| Clock tree | 66.62 | 66.73 | 44.91 | 16.26 | 21.10 | 3.13 |
-| Routing | 64.18 | 80.86 | 1.69 | 0.35 | 0.00 | 0.00 |
-| Repair | 131.71 | 131.47 | 43.50 | 12.79 | 19.86 | 0.00 |
-| End-to-end | 170.51 | 28.99 | 13.62 | 0.00 | 0.00 | 0.00 |
+| Task | GPT-6.3 Astra | GPT-6.2 Sol | DeepSeek Flash | Kimi K3.1 Pro | Qwen4-Max | MiniMax M4 | HY4 | GLM-5.4 |
+|:--|--:|--:|--:|--:|--:|--:|--:|--:|
+| RTL | 130.88 | 109.53 | 80.00 | 78.67 | 74.48 | 53.66 | 71.72 | 68.40 |
+| Netlist | 201.10 | 216.78 | 117.12 | 140.34 | 119.70 | 71.85 | 88.72 | 49.75 |
+| Placement | 160.73 | 205.91 | 140.26 | 55.14 | 74.91 | 81.94 | 27.99 | 30.15 |
+| Clock tree | 66.62 | 66.73 | 44.91 | 16.26 | 0.00 | 21.10 | 2.79 | 3.13 |
+| Routing | 64.18 | 80.86 | 1.69 | 0.35 | 0.06 | 0.00 | 0.00 | 0.00 |
+| Repair | 131.71 | 131.47 | 43.50 | 12.79 | 12.78 | 19.86 | 6.22 | 0.00 |
+| End-to-end | 170.51 | 28.99 | 13.62 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
 
 </details>
 
-DeepSeek Flash denotes DeepSeek-V4.1-Flash-1214. The [paper trials](data/trials.csv) and [additional trials](data/additional-trials.csv) each cover three systems. See the [evaluation settings and scoring rules](data/) for timing and budget differences.
+DeepSeek Flash denotes DeepSeek-V4.1-Flash-1214. The 840 results comprise [315 paper trials](data/trials.csv) and [525 additional trials](data/additional-trials.csv). See the [evaluation settings and scoring rules](data/) for timing and budget differences.
 
 ## <img src="assets/icons/cite.svg" width="24" alt=""> Citation and license
 

@@ -6,7 +6,7 @@ From the repository root, use the same scorer for both sets of results:
 
 ```bash
 python3 score.py                            # Paper: GPT-6.3 Astra, DeepSeek Flash, MiniMax M4
-python3 score.py data/additional-trials.csv # GPT-6.2 Sol, Kimi K3.1 Pro, GLM-5.4
+python3 score.py data/additional-trials.csv # GPT-6.2 Sol, Kimi K3.1 Pro, GLM-5.4, Qwen4-Max, HY4
 ```
 
 Each CSV contains 105 trials per system. To inspect individual results, try:
